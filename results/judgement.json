@@ -1,0 +1,15 @@
+{
+  "time": "2026-12-26T14:20:05.787484+00:00",
+  "historical": true,
+  "fresh": {
+    "reference": "r0",
+    "wins": 10,
+    "domain_wins": 8,
+    "macro_delta_pp": 3.4189232494792483,
+    "auc_delta_pp": 3.4030879466431685,
+    "f1_delta_pp": 3.2187396046649774,
+    "low": 2.518501642365005,
+    "meets_rule": true
+  },
+  "eligible": true
+}

@@ -1,0 +1,8 @@
+{
+  "model_load_s": 3.929596926085651,
+  "device": "NVIDIA GeForce RTX 3090",
+  "warmup_per_method": 6,
+  "seed": 101033,
+  "repeats": 2,
+  "torch": "2.6.0+cu124"
+}

@@ -1,0 +1,9 @@
+split,n,unique,dev_overlap,historical_overlap
+R_dev,4000,3997,4000,4000
+H_dev,8000,7999,8000,8000
+R_test,4000,3994,5,4000
+H_test,8000,7999,0,8000
+E_all,2400,2332,0,0
+matched,2528,2528,0,0
+parent,2528,2528,0,0
+essay,179,178,0,0

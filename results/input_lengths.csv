@@ -1,0 +1,5 @@
+evaluator,split,n,unique_inputs,test_rows_seen_in_dev,strictly_above_512,exactly_512
+Falcon-7B,R_test,4000,3994,5,1035,1
+Falcon-7B,H_test,8000,7999,0,2233,9
+Falcon-7B,matched,2528,2528,0,634,6
+Falcon-7B,parent,2528,2528,0,277,3

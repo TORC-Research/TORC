@@ -1,0 +1,13 @@
+# Python 3.11. The CPU checks need numpy, pandas, scipy, scikit-learn and torch.
+# The remaining packages are needed only for a full replay with the language models.
+numpy==1.26.4
+pandas==2.2.3
+scipy==1.13.1
+scikit-learn==1.6.1
+torch==2.6.0
+transformers==4.53.3
+accelerate==1.6.0
+safetensors==0.6.2
+tokenizers==0.21.0
+huggingface-hub==0.33.4
+tqdm==4.67.1

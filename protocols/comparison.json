@@ -1,0 +1,60 @@
+{
+  "mechanisms": [
+    "TDP"
+  ],
+  "settings": {
+    "slope_scale": 0.75,
+    "dispersion_scale": 1.0,
+    "order": 1.0,
+    "slope_kind": "collision",
+    "region": "both",
+    "scale": "rms",
+    "offset": true
+  },
+  "row": "both|token|1|0.75|1.0",
+  "counts": {
+    "S01": 594,
+    "S02": 603,
+    "S03": 1476,
+    "S04": 1080,
+    "S05": 2205,
+    "S06": 175
+  },
+  "basis": [
+    "global temperature",
+    "nonnegative Fisher residual slope on collision surprisal",
+    "nonnegative contraction of orthogonal energy with linear time"
+  ],
+  "rationale": "largest design mean pooled AUROC gain among S06, positive gains on every field, analytical normalized solution",
+  "progression": "positive mean of 17 domain AUROC, mean of 4 pooled AUROC and mean of 4 pooled F1 vs each reference separately on each reserve. No score changes. Negative results kept.",
+  "checks": "Frozen dimensions and configuration. Curvature and slope ablations on the two pooled reserves must each improve mean AUROC over their removal. No other design admitted.",
+  "time_nominated": "2026-12-26T13:49:45.056734+00:00",
+  "time_locked": "2026-12-26T13:58:26.154053+00:00",
+  "known_reference": true,
+  "endpoint": {
+    "original": "25 published cells, >=23, >=19/21, >=16/17, all means positive; original+printed upper and Eq7 separately",
+    "matched": ">=9/10, three aggregates positive",
+    "paired_rule": "Positive lower paired 95% AUROC bound on both original task mean and new matched pooled score. Positive mean effect of each added direction on original mean AUROC."
+  },
+  "seeds": {
+    "group_folds": 20261226,
+    "primary": 961433,
+    "sample": 742711,
+    "permutation": 774205,
+    "paired": 276541,
+    "edits": 181177,
+    "others": [
+      9315518,
+      9315519,
+      9315520,
+      9315521,
+      9315522
+    ]
+  },
+  "draws": 4096,
+  "design_units": {
+    "RAID": 1565,
+    "HART": 4696
+  },
+  "replay": "Historical results were known from a related study. No performance-dependent inclusion or detector change on the new source sample."
+}

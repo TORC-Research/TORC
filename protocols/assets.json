@@ -1,0 +1,208 @@
+{
+  "repositories": {
+    "nts": {
+      "repository": "https://github.com/Shixuan-Ma/NTS",
+      "revision": "0ddf18ef50f352c9c996d9fe68c9895da34914ca",
+      "files": {
+        "Baselines/Baselines_1.py": "4ff71da2a115e14ef96cd9ad9b42b4cc78d2b246",
+        "TeSeN/detector.py": "a5c556fcc2ff270abfb9b81828b2b9aab55acce3",
+        "datasets/benchmark/EvoBench-main/writing_Meta-Llama-3.3-70B-Instruct.raw_data.json": "140fddc7beec02666a2a3b4fed61909e95b56cfb",
+        "datasets/benchmark/EvoBench-main/writing_chatgpt-4o-latest.raw_data.json": "819a7e0666f8c4886c34be0d9634f36377e6e842",
+        "datasets/benchmark/EvoBench-main/writing_claude-3-5-sonnet-20241022.raw_data.json": "9a03fdfc8fff58cbc145acfb56112a6f0597927e",
+        "datasets/benchmark/EvoBench-main/writing_gemini-1.5-flash-latest.raw_data.json": "fc5fc616fd7039d0d32972d7d4d58c4d3b96b81b",
+        "datasets/benchmark/EvoBench-main/xsum_Meta-Llama-3.3-70B-Instruct.raw_data.json": "07781f1b9e1bdc792803db2a304721a0fea1b9b0",
+        "datasets/benchmark/EvoBench-main/xsum_chatgpt-4o-latest.raw_data.json": "5eeff10b704d589f35f96269e78c9f55be14f19a",
+        "datasets/benchmark/EvoBench-main/xsum_claude-3-5-sonnet-20241022.raw_data.json": "d32ad704dad301732d2028fa31d94f5aef831ff0",
+        "datasets/benchmark/EvoBench-main/xsum_gemini-1.5-flash-latest.raw_data.json": "9c5007a0020c8c65e8cc594c5a5bb7fc5fa35a42",
+        "datasets/benchmark/hart/arxiv.dev.json": "f0b9e6dbdc07ea57a4b5ddbac111fecafd70d87c",
+        "datasets/benchmark/hart/arxiv.test.json": "325a32618a1baf1b55388b173178462e649bcce3",
+        "datasets/benchmark/hart/essay.dev.json": "22f0802064d646090ce5efe980018495b249068d",
+        "datasets/benchmark/hart/essay.test.json": "01bae859b17e6cd53027c21548a4817caf66ddd7",
+        "datasets/benchmark/hart/news-ar.dev.json": "3084588b7440e9ea10567e3a1d41a37a7445d57a",
+        "datasets/benchmark/hart/news-ar.test.json": "9a8c103b5c543b3deb43c8c1899e629548d27655",
+        "datasets/benchmark/hart/news-es.dev.json": "4ecd9d147662d91bd1518fcf5b2ae0150e9113c2",
+        "datasets/benchmark/hart/news-es.test.json": "b822e54e2ed52f65a32ae987225571f6f07cc8d9",
+        "datasets/benchmark/hart/news-fr.dev.json": "277eebb0e56584008731f5a8609b9826a19a5fd8",
+        "datasets/benchmark/hart/news-fr.test.json": "028c86a3780f913a99f6ce8cc66a8e497b26a30c",
+        "datasets/benchmark/hart/news-zh.dev.json": "2f68d5549f351f4c2ad9813004c39137c661f828",
+        "datasets/benchmark/hart/news-zh.test.json": "da78f64cbabfd480a80faa4ea9db6dd8b471eef8",
+        "datasets/benchmark/hart/news.dev.json": "65475db80232e9871ec689e8d7a204c12269bd67",
+        "datasets/benchmark/hart/news.test.json": "35a29bbb52f8bc14148e2039994daffa1ab1d75a",
+        "datasets/benchmark/hart/writing.dev.json": "201a21946d7b7cadfe8398d22d178dda4396d391",
+        "datasets/benchmark/hart/writing.test.json": "9990ee929a81ccf2ebef4179dc1e40a31f62ea16",
+        "datasets/benchmark/raid/raid.dev.json": "6700a3016efce0663197752b122593e00aad9400",
+        "datasets/benchmark/raid/raid.test.json": "ac9ea9c6b53deba8e951e2898a98044282d8c515",
+        "experiments/evaluation_RAID_HART.py": "2441534cd8ea9668f837c86fee1b063f0ceaaa77",
+        "experiments/utils.py": "902882c1bc41cdfecf57c579624bf43d5793d6bd"
+      }
+    },
+    "cpd": {
+      "repository": "https://github.com/BUPT-tyf/CPD",
+      "revision": "59003df3492445369aa52dc05fb0a3f7245e3ad8",
+      "files": {
+        "CPD.py": "0e628217d18cb4a430ba0857a37c10bf785193d5",
+        "cpd_cache.py": "335fb6d5fb2fe7ebfe6b25ac1232c4e7e4c43573",
+        "cpd_paths.py": "1eaa92b80b3da79612d54e6cb4f4da9c5bc82795"
+      }
+    },
+    "essays": {
+      "repository": "https://github.com/Weixin-Liang/ChatGPT-Detector-Bias",
+      "revision": "1d05ed8242d4694a0ed7b73a79c52be8864470f9",
+      "files": {
+        "Data_and_Results/Human_Data/HewlettStudentEssay_real_88/data.json": "6a0ec2a5e6ae5a8e44a47fe8707025cdfae8f4d8",
+        "Data_and_Results/Human_Data/TOEFL_real_91/data.json": "7d0999ca0b21da7f2ad6f2f029db06bffda4358c"
+      }
+    },
+    "style": {
+      "repository": "https://github.com/acl-org/acl-style-files",
+      "revision": "d5adc823ff0f80f98c80405ca0ab66c68e684409",
+      "files": {
+        "acl.sty": "d9b74d0e6d1ea7a41929ff30111a112e1d23f959",
+        "acl_natbib.bst": "086cb0bc745cf1120aef9c99aa295ccdba3e736c"
+      }
+    }
+  },
+  "models": {
+    "falcon": {
+      "model": "tiiuae/falcon-7b",
+      "revision": "ec89142b67d748a1865ea4451372db8313ada0d8",
+      "license": "apache-2.0",
+      "files": {
+        "config.json": {
+          "size": 1048,
+          "algorithm": "git_blob",
+          "value": "84d8843072cbc300692c6bccff5b9c08c430498e"
+        },
+        "configuration_falcon.py": {
+          "size": 7163,
+          "algorithm": "git_blob",
+          "value": "def8c2bf7e0f85be115be9e6a79dd3c5aa50a99d"
+        },
+        "generation_config.json": {
+          "size": 117,
+          "algorithm": "git_blob",
+          "value": "02b145e38790e52c2161b8d5ed97ee967bc3307e"
+        },
+        "model-00001-of-00002.safetensors": {
+          "size": 9950994832,
+          "algorithm": "sha256",
+          "value": "02ebbe9c76d5f574bbacc8193a21e08246905e05b8e66d21a3149fd0ead3a636"
+        },
+        "model-00002-of-00002.safetensors": {
+          "size": 4483408144,
+          "algorithm": "sha256",
+          "value": "b40ecba13b10a02a867975f8b6d76833e71987a49539d09e9d276ff9ef955a45"
+        },
+        "model.safetensors.index.json": {
+          "size": 17719,
+          "algorithm": "git_blob",
+          "value": "01868adf4ece8cf498340a535163d96b8d1e263b"
+        },
+        "modeling_falcon.py": {
+          "size": 56920,
+          "algorithm": "git_blob",
+          "value": "834822cbe81585262b727c3fdbe520a34fd24ad4"
+        },
+        "special_tokens_map.json": {
+          "size": 281,
+          "algorithm": "git_blob",
+          "value": "24f43d813328da380b3d684c019f9c6d84df6b50"
+        },
+        "tokenizer.json": {
+          "size": 2734130,
+          "algorithm": "git_blob",
+          "value": "24f2d2e20d26ae4f0729da0d008e0ee6d81fc560"
+        },
+        "tokenizer_config.json": {
+          "size": 287,
+          "algorithm": "git_blob",
+          "value": "4aa644a0eca5b539ec8703d62d4b957c74a54963"
+        }
+      }
+    },
+    "instruct": {
+      "model": "tiiuae/falcon-7b-instruct",
+      "revision": "8782b5c5d8c9290412416618f36a133653e85285",
+      "license": "apache-2.0",
+      "files": {
+        "config.json": {
+          "size": 1048,
+          "algorithm": "git_blob",
+          "value": "84d8843072cbc300692c6bccff5b9c08c430498e"
+        },
+        "generation_config.json": {
+          "size": 117,
+          "algorithm": "git_blob",
+          "value": "02b145e38790e52c2161b8d5ed97ee967bc3307e"
+        },
+        "model-00001-of-00002.safetensors": {
+          "size": 9950994832,
+          "algorithm": "sha256",
+          "value": "b4515a8e32f81ab4fef65e10891fdb188bc45c4195620d447bc3263e132d9de5"
+        },
+        "model-00002-of-00002.safetensors": {
+          "size": 4483408144,
+          "algorithm": "sha256",
+          "value": "d68a175bf005c2dd7fdd9956227b5691802c8d5a5b03897ed107e591017b33ea"
+        },
+        "model.safetensors.index.json": {
+          "size": 17719,
+          "algorithm": "git_blob",
+          "value": "01868adf4ece8cf498340a535163d96b8d1e263b"
+        },
+        "special_tokens_map.json": {
+          "size": 281,
+          "algorithm": "git_blob",
+          "value": "24f43d813328da380b3d684c019f9c6d84df6b50"
+        },
+        "tokenizer.json": {
+          "size": 2734130,
+          "algorithm": "git_blob",
+          "value": "24f2d2e20d26ae4f0729da0d008e0ee6d81fc560"
+        },
+        "tokenizer_config.json": {
+          "size": 1132,
+          "algorithm": "git_blob",
+          "value": "d2868a719a7b6a28a88a564b5aa5e1136b63dcd7"
+        }
+      }
+    },
+    "q05": {
+      "model": "Qwen/Qwen2.5-0.5B",
+      "revision": "060db6499f32faf8b98477b0a26969ef7d8b9987",
+      "license": "apache-2.0",
+      "files": {
+        "config.json": {
+          "size": 681,
+          "algorithm": "git_blob",
+          "value": "141506237b9022c4ab3e01734cfafb9310b57d2d"
+        },
+        "merges.txt": {
+          "size": 1671839,
+          "algorithm": "git_blob",
+          "value": "20024bfe7c83998e9aeaf98a0cd6a2ce6306c2f0"
+        },
+        "model.safetensors": {
+          "size": 988097824,
+          "algorithm": "sha256",
+          "value": "88c142557820ccad55bb59756bfcfcf891de9cc6202816bd346445188a0ed342"
+        },
+        "tokenizer.json": {
+          "size": 7031645,
+          "algorithm": "git_blob",
+          "value": "443909a61d429dff23010e5bddd28ff530edda00"
+        },
+        "tokenizer_config.json": {
+          "size": 7228,
+          "algorithm": "git_blob",
+          "value": "ba7e4c5637b9732dadcd66286ce48334e8b31e9e"
+        },
+        "vocab.json": {
+          "size": 2776833,
+          "algorithm": "git_blob",
+          "value": "4783fe10ac3adce15ac8f358ef5462739852c569"
+        }
+      }
+    }
+  }
+}

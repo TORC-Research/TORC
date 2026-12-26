@@ -1,0 +1,2272 @@
+{
+ "baseline_provenance": {
+  "rows": 400,
+  "columns": [
+   "paper_table",
+   "paper_method",
+   "score_key",
+   "task",
+   "domain",
+   "metric",
+   "distinct_entry",
+   "n",
+   "positives",
+   "printed",
+   "author_record",
+   "author_log",
+   "procedure",
+   "measured",
+   "paper_matches_log",
+   "measured_in_print_interval",
+   "measured_in_log_interval"
+  ],
+  "key": [
+   "paper_table",
+   "paper_method",
+   "task",
+   "domain",
+   "metric"
+  ],
+  "numeric": [
+   "paper_table",
+   "n",
+   "positives",
+   "printed",
+   "author_log",
+   "measured",
+   "measured_in_print_interval",
+   "measured_in_log_interval"
+  ],
+  "optional": [
+   "measured",
+   "measured_in_print_interval",
+   "measured_in_log_interval"
+  ],
+  "levels": {
+   "paper_method": [
+    "Binoculars",
+    "Entropy",
+    "Fast-DetectGPT",
+    "IRM",
+    "LRR",
+    "Log-Rank",
+    "LogPPL",
+    "NTS"
+   ],
+   "task": [
+    "H1",
+    "H2",
+    "H3",
+    "R2"
+   ],
+   "domain": [
+    "ALL",
+    "abstracts",
+    "arxiv",
+    "books",
+    "news",
+    "poetry",
+    "recipes",
+    "reddit",
+    "reviews",
+    "wiki",
+    "writing"
+   ],
+   "metric": [
+    "auc",
+    "f1"
+   ]
+  }
+ },
+ "conditional_tilts": {
+  "rows": 18,
+  "columns": [
+   "split",
+   "temperature",
+   "positions",
+   "mean",
+   "median",
+   "minimum",
+   "negative",
+   "lt_minus_1e5",
+   "observed"
+  ],
+  "key": [
+   "split",
+   "temperature"
+  ],
+  "numeric": [
+   "temperature",
+   "positions",
+   "mean",
+   "median",
+   "minimum",
+   "negative",
+   "lt_minus_1e5",
+   "observed"
+  ],
+  "optional": [],
+  "levels": {
+   "split": [
+    "E_all",
+    "H_dev",
+    "H_test",
+    "R_dev",
+    "R_test",
+    "X_ar",
+    "X_es",
+    "X_fr",
+    "X_zh"
+   ]
+  }
+ },
+ "confirmation": {
+  "rows": 25,
+  "columns": [
+   "endpoint",
+   "tdp",
+   "no_slope",
+   "no_shape",
+   "only_offset",
+   "constant_time",
+   "r0",
+   "eq7"
+  ],
+  "key": [
+   "endpoint"
+  ],
+  "numeric": [
+   "tdp",
+   "no_slope",
+   "no_shape",
+   "only_offset",
+   "constant_time",
+   "r0",
+   "eq7"
+  ],
+  "optional": [],
+  "levels": {
+   "endpoint": [
+    "H1_ALL_auc",
+    "H1_ALL_f1",
+    "H1_arxiv_auc",
+    "H1_news_auc",
+    "H1_writing_auc",
+    "H2_ALL_auc",
+    "H2_ALL_f1",
+    "H2_arxiv_auc",
+    "H2_news_auc",
+    "H2_writing_auc",
+    "H3_ALL_auc",
+    "H3_ALL_f1",
+    "H3_arxiv_auc",
+    "H3_news_auc",
+    "H3_writing_auc",
+    "R2_ALL_auc",
+    "R2_ALL_f1",
+    "R2_abstracts_auc",
+    "R2_books_auc",
+    "R2_news_auc",
+    "R2_poetry_auc",
+    "R2_recipes_auc",
+    "R2_reddit_auc",
+    "R2_reviews_auc",
+    "R2_wiki_auc"
+   ]
+  }
+ },
+ "cuts": {
+  "rows": 164,
+  "columns": [
+   "method",
+   "task",
+   "sign",
+   "cut",
+   "dev_n"
+  ],
+  "key": [
+   "method",
+   "task"
+  ],
+  "numeric": [
+   "sign",
+   "cut",
+   "dev_n"
+  ],
+  "optional": [],
+  "levels": {
+   "method": [
+    "abs_global",
+    "avglogp",
+    "binoculars",
+    "broken_context",
+    "broken_time",
+    "cpd",
+    "crc",
+    "dispersion",
+    "early",
+    "entropy",
+    "eq7",
+    "equal_radius",
+    "fast",
+    "fastsame",
+    "free",
+    "global_signed",
+    "information_time",
+    "late2",
+    "location",
+    "lrr_mid",
+    "margin",
+    "mean_sd_scale",
+    "meanstd",
+    "negentropy",
+    "neglogrank",
+    "no_shift",
+    "only_shape_constraint",
+    "only_slope_constraint",
+    "opposite_shape",
+    "r0",
+    "remove_shape",
+    "remove_slope",
+    "shape_greater",
+    "shape_half",
+    "slope",
+    "slope_greater",
+    "slope_half",
+    "tdp",
+    "temp07",
+    "time_slope",
+    "uniform_time"
+   ],
+   "task": [
+    "H1",
+    "H2",
+    "H3",
+    "R2"
+   ]
+  }
+ },
+ "domain_intervals": {
+  "rows": 18,
+  "columns": [
+   "reference",
+   "domain",
+   "delta_pp",
+   "lower_pp",
+   "upper_pp"
+  ],
+  "key": [
+   "reference",
+   "domain"
+  ],
+  "numeric": [
+   "delta_pp",
+   "lower_pp",
+   "upper_pp"
+  ],
+  "optional": [],
+  "levels": {
+   "reference": [
+    "crc",
+    "r0"
+   ],
+   "domain": [
+    "abstracts",
+    "books",
+    "macro",
+    "news",
+    "poetry",
+    "recipes",
+    "reddit",
+    "reviews",
+    "wiki"
+   ]
+  }
+ },
+ "extended_provenance": {
+  "rows": 400,
+  "columns": [
+   "paper_table",
+   "paper_method",
+   "score_key",
+   "task",
+   "domain",
+   "metric",
+   "distinct_entry",
+   "n",
+   "positives",
+   "printed",
+   "author_record",
+   "author_log",
+   "procedure",
+   "measured",
+   "paper_matches_log",
+   "measured_in_print_interval",
+   "measured_in_log_interval",
+   "native_value",
+   "native_procedure",
+   "native_matches_print",
+   "native_matches_log",
+   "replay_value",
+   "replay_procedure",
+   "replay_matches_print",
+   "replay_matches_log"
+  ],
+  "key": [
+   "paper_table",
+   "paper_method",
+   "task",
+   "domain",
+   "metric"
+  ],
+  "numeric": [
+   "paper_table",
+   "n",
+   "positives",
+   "printed",
+   "author_log",
+   "measured",
+   "measured_in_print_interval",
+   "measured_in_log_interval",
+   "native_value",
+   "replay_value"
+  ],
+  "optional": [
+   "measured",
+   "measured_in_print_interval",
+   "measured_in_log_interval"
+  ],
+  "levels": {
+   "paper_method": [
+    "Binoculars",
+    "Entropy",
+    "Fast-DetectGPT",
+    "IRM",
+    "LRR",
+    "Log-Rank",
+    "LogPPL",
+    "NTS"
+   ],
+   "task": [
+    "H1",
+    "H2",
+    "H3",
+    "R2"
+   ],
+   "domain": [
+    "ALL",
+    "abstracts",
+    "arxiv",
+    "books",
+    "news",
+    "poetry",
+    "recipes",
+    "reddit",
+    "reviews",
+    "wiki",
+    "writing"
+   ],
+   "metric": [
+    "auc",
+    "f1"
+   ]
+  }
+ },
+ "external_controls": {
+  "rows": 162,
+  "columns": [
+   "split",
+   "category",
+   "stratum",
+   "method",
+   "sign",
+   "cut",
+   "auc",
+   "f1",
+   "tpr05",
+   "tpr05_pruned",
+   "n",
+   "positive",
+   "tp",
+   "fp",
+   "fpr",
+   "concordance",
+   "n_pairs",
+   "win",
+   "ties"
+  ],
+  "key": [
+   "split",
+   "category",
+   "stratum",
+   "method"
+  ],
+  "numeric": [
+   "sign",
+   "cut",
+   "auc",
+   "f1",
+   "tpr05",
+   "tpr05_pruned",
+   "n",
+   "positive",
+   "tp",
+   "fp",
+   "fpr",
+   "concordance",
+   "n_pairs",
+   "win",
+   "ties"
+  ],
+  "optional": [],
+  "levels": {
+   "split": [
+    "matched",
+    "parent"
+   ],
+   "category": [
+    "domain",
+    "pooled"
+   ],
+   "stratum": [
+    "ALL",
+    "abstracts",
+    "books",
+    "news",
+    "poetry",
+    "recipes",
+    "reddit",
+    "reviews",
+    "wiki"
+   ],
+   "method": [
+    "binoculars",
+    "entropy_native",
+    "fast",
+    "irm",
+    "logp_native",
+    "lrr_bf16",
+    "lrr_ratio",
+    "rank_native",
+    "tdp"
+   ]
+  }
+ },
+ "external_intervals": {
+  "rows": 48,
+  "columns": [
+   "split",
+   "method",
+   "reference",
+   "metric",
+   "draws",
+   "groups",
+   "new",
+   "old",
+   "delta_pp",
+   "low",
+   "median",
+   "high"
+  ],
+  "key": [
+   "split",
+   "method",
+   "reference",
+   "metric"
+  ],
+  "numeric": [
+   "draws",
+   "groups",
+   "new",
+   "old",
+   "delta_pp",
+   "low",
+   "median",
+   "high"
+  ],
+  "optional": [],
+  "levels": {
+   "split": [
+    "matched",
+    "parent"
+   ],
+   "method": [
+    "tdp"
+   ],
+   "reference": [
+    "binoculars",
+    "entropy_native",
+    "fast",
+    "irm",
+    "logp_native",
+    "lrr_bf16",
+    "lrr_ratio",
+    "rank_native"
+   ],
+   "metric": [
+    "auc",
+    "concordance",
+    "f1"
+   ]
+  }
+ },
+ "historical42": {
+  "rows": 42,
+  "columns": [
+   "task",
+   "domain",
+   "metric",
+   "section",
+   "reference",
+   "candidate",
+   "r0",
+   "eq7",
+   "crc",
+   "cpd",
+   "half",
+   "strict_win",
+   "gain_pp"
+  ],
+  "key": [
+   "task",
+   "domain",
+   "metric"
+  ],
+  "numeric": [
+   "reference",
+   "candidate",
+   "r0",
+   "eq7",
+   "crc",
+   "cpd",
+   "half",
+   "gain_pp"
+  ],
+  "optional": [],
+  "levels": {
+   "task": [
+    "H1",
+    "H2",
+    "H3",
+    "R2"
+   ],
+   "domain": [
+    "ALL",
+    "abstracts",
+    "arxiv",
+    "books",
+    "news",
+    "poetry",
+    "recipes",
+    "reddit",
+    "reviews",
+    "wiki",
+    "writing"
+   ],
+   "metric": [
+    "auc",
+    "f1"
+   ]
+  }
+ },
+ "historical_all": {
+  "rows": 984,
+  "columns": [
+   "method",
+   "task",
+   "domain",
+   "sign",
+   "threshold",
+   "auc",
+   "f1",
+   "tpr05",
+   "tpr05_pruned",
+   "n",
+   "positive",
+   "tp",
+   "fp",
+   "fpr"
+  ],
+  "key": [
+   "method",
+   "task",
+   "domain"
+  ],
+  "numeric": [
+   "sign",
+   "threshold",
+   "auc",
+   "f1",
+   "tpr05",
+   "tpr05_pruned",
+   "n",
+   "positive",
+   "tp",
+   "fp",
+   "fpr"
+  ],
+  "optional": [],
+  "levels": {
+   "method": [
+    "abs_global",
+    "avglogp",
+    "binoculars",
+    "broken_context",
+    "broken_time",
+    "cpd",
+    "crc",
+    "dispersion",
+    "early",
+    "entropy",
+    "eq7",
+    "equal_radius",
+    "fast",
+    "fastsame",
+    "free",
+    "global_signed",
+    "information_time",
+    "late2",
+    "location",
+    "lrr_mid",
+    "margin",
+    "mean_sd_scale",
+    "meanstd",
+    "negentropy",
+    "neglogrank",
+    "no_shift",
+    "only_shape_constraint",
+    "only_slope_constraint",
+    "opposite_shape",
+    "r0",
+    "remove_shape",
+    "remove_slope",
+    "shape_greater",
+    "shape_half",
+    "slope",
+    "slope_greater",
+    "slope_half",
+    "tdp",
+    "temp07",
+    "time_slope",
+    "uniform_time"
+   ],
+   "task": [
+    "H1",
+    "H2",
+    "H3",
+    "R2"
+   ],
+   "domain": [
+    "ALL",
+    "abstracts",
+    "arxiv",
+    "books",
+    "essay",
+    "news",
+    "poetry",
+    "recipes",
+    "reddit",
+    "reviews",
+    "wiki",
+    "writing"
+   ]
+  }
+ },
+ "historical_intervals": {
+  "rows": 160,
+  "columns": [
+   "method",
+   "reference",
+   "groups",
+   "task",
+   "statistic",
+   "draws",
+   "new",
+   "old",
+   "delta_pp",
+   "low",
+   "median",
+   "high"
+  ],
+  "key": [
+   "method",
+   "reference",
+   "task",
+   "statistic"
+  ],
+  "numeric": [
+   "draws",
+   "new",
+   "old",
+   "delta_pp",
+   "low",
+   "median",
+   "high"
+  ],
+  "optional": [],
+  "levels": {
+   "method": [
+    "tdp"
+   ],
+   "reference": [
+    "binoculars",
+    "broken_context",
+    "broken_time",
+    "cpd",
+    "crc",
+    "eq7",
+    "fast",
+    "free",
+    "location",
+    "mean_sd_scale",
+    "no_shift",
+    "opposite_shape",
+    "r0",
+    "remove_shape",
+    "remove_slope",
+    "uniform_time"
+   ],
+   "task": [
+    "H1",
+    "H2",
+    "H3",
+    "R2",
+    "macro"
+   ],
+   "statistic": [
+    "auc",
+    "f1"
+   ]
+  }
+ },
+ "historical_means": {
+  "rows": 41,
+  "columns": [
+   "method",
+   "auc",
+   "f1",
+   "fpr",
+   "tpr05",
+   "domain_auc"
+  ],
+  "key": [
+   "method"
+  ],
+  "numeric": [
+   "auc",
+   "f1",
+   "fpr",
+   "tpr05",
+   "domain_auc"
+  ],
+  "optional": [],
+  "levels": {
+   "method": [
+    "abs_global",
+    "avglogp",
+    "binoculars",
+    "broken_context",
+    "broken_time",
+    "cpd",
+    "crc",
+    "dispersion",
+    "early",
+    "entropy",
+    "eq7",
+    "equal_radius",
+    "fast",
+    "fastsame",
+    "free",
+    "global_signed",
+    "information_time",
+    "late2",
+    "location",
+    "lrr_mid",
+    "margin",
+    "mean_sd_scale",
+    "meanstd",
+    "negentropy",
+    "neglogrank",
+    "no_shift",
+    "only_shape_constraint",
+    "only_slope_constraint",
+    "opposite_shape",
+    "r0",
+    "remove_shape",
+    "remove_slope",
+    "shape_greater",
+    "shape_half",
+    "slope",
+    "slope_greater",
+    "slope_half",
+    "tdp",
+    "temp07",
+    "time_slope",
+    "uniform_time"
+   ]
+  }
+ },
+ "history_gate": {
+  "rows": 5,
+  "columns": [
+   "target",
+   "n17",
+   "n21",
+   "n25",
+   "mean_domain_auc_pp",
+   "mean_pooled_auc_pp",
+   "mean_f1_pp",
+   "pass"
+  ],
+  "key": [
+   "target"
+  ],
+  "numeric": [
+   "n17",
+   "n21",
+   "n25",
+   "mean_domain_auc_pp",
+   "mean_pooled_auc_pp",
+   "mean_f1_pp"
+  ],
+  "optional": [],
+  "levels": {
+   "target": [
+    "eq7",
+    "joint",
+    "printed_upper",
+    "r0",
+    "reference"
+   ]
+  }
+ },
+ "human_risk": {
+  "rows": 48,
+  "columns": [
+   "task",
+   "method",
+   "policy",
+   "cohort",
+   "sign",
+   "cut",
+   "fp",
+   "n",
+   "fpr",
+   "low",
+   "high"
+  ],
+  "key": [
+   "task",
+   "method",
+   "policy",
+   "cohort"
+  ],
+  "numeric": [
+   "sign",
+   "cut",
+   "fp",
+   "n",
+   "fpr",
+   "low",
+   "high"
+  ],
+  "optional": [],
+  "levels": {
+   "task": [
+    "H1",
+    "R2"
+   ],
+   "method": [
+    "cpd",
+    "crc",
+    "r0",
+    "tdp"
+   ],
+   "policy": [
+    "DEV05",
+    "F1"
+   ],
+   "cohort": [
+    "Hewlett",
+    "TOEFL",
+    "TOEFL-distinct"
+   ]
+  }
+ },
+ "input_lengths": {
+  "rows": 4,
+  "columns": [
+   "evaluator",
+   "split",
+   "n",
+   "unique_inputs",
+   "test_rows_seen_in_dev",
+   "strictly_above_512",
+   "exactly_512"
+  ],
+  "key": [
+   "evaluator",
+   "split"
+  ],
+  "numeric": [
+   "n",
+   "unique_inputs",
+   "test_rows_seen_in_dev",
+   "strictly_above_512",
+   "exactly_512"
+  ],
+  "optional": [],
+  "levels": {
+   "evaluator": [
+    "Falcon-7B"
+   ],
+   "split": [
+    "H_test",
+    "R_test",
+    "matched",
+    "parent"
+   ]
+  }
+ },
+ "lrr_bf16": {
+  "rows": 24,
+  "columns": [
+   "task",
+   "method",
+   "paper_method",
+   "domain",
+   "sign",
+   "cut",
+   "auc",
+   "f1",
+   "tpr05",
+   "tpr05_pruned",
+   "n",
+   "positive",
+   "tp",
+   "fp",
+   "fpr"
+  ],
+  "key": [
+   "method",
+   "task",
+   "domain"
+  ],
+  "numeric": [
+   "sign",
+   "cut",
+   "auc",
+   "f1",
+   "tpr05",
+   "tpr05_pruned",
+   "n",
+   "positive",
+   "tp",
+   "fp",
+   "fpr"
+  ],
+  "optional": [],
+  "levels": {
+   "method": [
+    "lrr_bf16"
+   ],
+   "task": [
+    "H1",
+    "H2",
+    "H3",
+    "R2"
+   ],
+   "domain": [
+    "ALL",
+    "abstracts",
+    "arxiv",
+    "books",
+    "essay",
+    "news",
+    "poetry",
+    "recipes",
+    "reddit",
+    "reviews",
+    "wiki",
+    "writing"
+   ]
+  }
+ },
+ "native_controls": {
+  "rows": 120,
+  "columns": [
+   "task",
+   "method",
+   "paper_method",
+   "domain",
+   "sign",
+   "cut",
+   "auc",
+   "f1",
+   "tpr05",
+   "tpr05_pruned",
+   "n",
+   "positive",
+   "tp",
+   "fp",
+   "fpr"
+  ],
+  "key": [
+   "method",
+   "task",
+   "domain"
+  ],
+  "numeric": [
+   "sign",
+   "cut",
+   "auc",
+   "f1",
+   "tpr05",
+   "tpr05_pruned",
+   "n",
+   "positive",
+   "tp",
+   "fp",
+   "fpr"
+  ],
+  "optional": [],
+  "levels": {
+   "method": [
+    "entropy_native",
+    "irm",
+    "logp_native",
+    "lrr_ratio",
+    "rank_native"
+   ],
+   "task": [
+    "H1",
+    "H2",
+    "H3",
+    "R2"
+   ],
+   "domain": [
+    "ALL",
+    "abstracts",
+    "arxiv",
+    "books",
+    "essay",
+    "news",
+    "poetry",
+    "recipes",
+    "reddit",
+    "reviews",
+    "wiki",
+    "writing"
+   ]
+  }
+ },
+ "new_aggregate": {
+  "rows": 1304,
+  "columns": [
+   "split",
+   "category",
+   "stratum",
+   "method",
+   "sign",
+   "cut",
+   "auc",
+   "f1",
+   "tpr05",
+   "tpr05_pruned",
+   "n",
+   "positive",
+   "tp",
+   "fp",
+   "fpr",
+   "concordance",
+   "n_pairs",
+   "win",
+   "ties"
+  ],
+  "key": [
+   "split",
+   "category",
+   "stratum",
+   "method"
+  ],
+  "numeric": [
+   "sign",
+   "cut",
+   "auc",
+   "f1",
+   "tpr05",
+   "tpr05_pruned",
+   "n",
+   "positive",
+   "tp",
+   "fp",
+   "fpr",
+   "concordance",
+   "n_pairs",
+   "win",
+   "ties"
+  ],
+  "optional": [],
+  "levels": {
+   "split": [
+    "matched",
+    "parent"
+   ],
+   "category": [
+    "decoding",
+    "domain",
+    "generator",
+    "pooled",
+    "repeat",
+    "view"
+   ],
+   "stratum": [
+    "ALL",
+    "abstracts",
+    "alternative_spelling",
+    "article_deletion",
+    "books",
+    "chatgpt",
+    "cohere",
+    "cohere-chat",
+    "gpt2",
+    "gpt3",
+    "gpt4",
+    "greedy",
+    "homoglyph",
+    "insert_paragraphs",
+    "llama-chat",
+    "mistral",
+    "mistral-chat",
+    "mpt",
+    "mpt-chat",
+    "news",
+    "no",
+    "none",
+    "number",
+    "paraphrase",
+    "perplexity_misspelling",
+    "poetry",
+    "recipes",
+    "reddit",
+    "reviews",
+    "sampling",
+    "synonym",
+    "upper_lower",
+    "whitespace",
+    "wiki",
+    "yes",
+    "zero_width_space"
+   ],
+   "method": [
+    "abs_global",
+    "avglogp",
+    "broken_context",
+    "broken_time",
+    "cpd",
+    "crc",
+    "dispersion",
+    "early",
+    "entropy",
+    "eq7",
+    "equal_radius",
+    "fastsame",
+    "free",
+    "global_signed",
+    "information_time",
+    "late2",
+    "location",
+    "lrr_mid",
+    "margin",
+    "mean_sd_scale",
+    "meanstd",
+    "negentropy",
+    "neglogrank",
+    "no_shift",
+    "only_shape_constraint",
+    "only_slope_constraint",
+    "opposite_shape",
+    "r0",
+    "remove_shape",
+    "remove_slope",
+    "shape_greater",
+    "shape_half",
+    "slope",
+    "slope_greater",
+    "slope_half",
+    "tdp",
+    "temp07",
+    "time_slope",
+    "uniform_time"
+   ]
+  }
+ },
+ "new_effects": {
+  "rows": 39,
+  "columns": [
+   "ref",
+   "metric",
+   "operation",
+   "parent",
+   "delta_pp",
+   "low",
+   "high"
+  ],
+  "key": [
+   "ref",
+   "metric"
+  ],
+  "numeric": [
+   "operation",
+   "parent",
+   "delta_pp",
+   "low",
+   "high"
+  ],
+  "optional": [],
+  "levels": {
+   "ref": [
+    "broken_context",
+    "broken_time",
+    "cpd",
+    "crc",
+    "eq7",
+    "free",
+    "location",
+    "mean_sd_scale",
+    "opposite_shape",
+    "r0",
+    "remove_shape",
+    "remove_slope",
+    "uniform_time"
+   ],
+   "metric": [
+    "auc",
+    "concordance",
+    "f1"
+   ]
+  }
+ },
+ "new_intervals": {
+  "rows": 78,
+  "columns": [
+   "split",
+   "method",
+   "reference",
+   "metric",
+   "draws",
+   "groups",
+   "new",
+   "old",
+   "delta_pp",
+   "low",
+   "median",
+   "high"
+  ],
+  "key": [
+   "split",
+   "method",
+   "reference",
+   "metric"
+  ],
+  "numeric": [
+   "draws",
+   "groups",
+   "new",
+   "old",
+   "delta_pp",
+   "low",
+   "median",
+   "high"
+  ],
+  "optional": [],
+  "levels": {
+   "split": [
+    "matched",
+    "parent"
+   ],
+   "method": [
+    "tdp"
+   ],
+   "reference": [
+    "broken_context",
+    "broken_time",
+    "cpd",
+    "crc",
+    "eq7",
+    "free",
+    "location",
+    "mean_sd_scale",
+    "opposite_shape",
+    "r0",
+    "remove_shape",
+    "remove_slope",
+    "uniform_time"
+   ],
+   "metric": [
+    "auc",
+    "concordance",
+    "f1"
+   ]
+  }
+ },
+ "origin_contrasts": {
+  "rows": 200,
+  "columns": [
+   "domain",
+   "negative",
+   "positive",
+   "method",
+   "pairs",
+   "same_source",
+   "auc",
+   "delta_pp",
+   "low",
+   "high",
+   "ties"
+  ],
+  "key": [
+   "domain",
+   "negative",
+   "positive",
+   "method"
+  ],
+  "numeric": [
+   "pairs",
+   "same_source",
+   "auc",
+   "delta_pp",
+   "low",
+   "high",
+   "ties"
+  ],
+  "optional": [],
+  "levels": {
+   "domain": [
+    "ALL",
+    "arxiv",
+    "essay",
+    "news",
+    "writing"
+   ],
+   "negative": [
+    "H",
+    "H-edit"
+   ],
+   "positive": [
+    "G",
+    "G-edit"
+   ],
+   "method": [
+    "cpd",
+    "crc",
+    "eq7",
+    "free",
+    "location",
+    "r0",
+    "remove_shape",
+    "remove_slope",
+    "tdp",
+    "uniform_time"
+   ]
+  }
+ },
+ "pair_changes": {
+  "rows": 12,
+  "columns": [
+   "negative",
+   "positive",
+   "reference",
+   "comparisons",
+   "old",
+   "new",
+   "recovered",
+   "lost",
+   "change_pp",
+   "contribution_pp"
+  ],
+  "key": [
+   "negative",
+   "positive",
+   "reference"
+  ],
+  "numeric": [
+   "comparisons",
+   "old",
+   "new",
+   "recovered",
+   "lost",
+   "change_pp",
+   "contribution_pp"
+  ],
+  "optional": [],
+  "levels": {
+   "negative": [
+    "H",
+    "H-edit"
+   ],
+   "positive": [
+    "G",
+    "G-edit"
+   ],
+   "reference": [
+    "r0",
+    "remove_shape",
+    "remove_slope"
+   ]
+  }
+ },
+ "quadratic": {
+  "rows": 32,
+  "columns": [
+   "split",
+   "reference",
+   "metric",
+   "new",
+   "old",
+   "delta_pp",
+   "low",
+   "high"
+  ],
+  "key": [
+   "split",
+   "reference",
+   "metric"
+  ],
+  "numeric": [
+   "new",
+   "old",
+   "delta_pp",
+   "low",
+   "high"
+  ],
+  "optional": [],
+  "levels": {
+   "split": [
+    "H1",
+    "H2",
+    "H3",
+    "R2",
+    "macro",
+    "matched",
+    "parent"
+   ],
+   "reference": [
+    "skew_only",
+    "square_only"
+   ],
+   "metric": [
+    "auc",
+    "concordance",
+    "f1"
+   ]
+  }
+ },
+ "raw_contraction": {
+  "rows": 4,
+  "columns": [
+   "version",
+   "texts",
+   "mean_by_text",
+   "positions",
+   "total",
+   "mean_by_token"
+  ],
+  "key": [
+   "version"
+  ],
+  "numeric": [
+   "texts",
+   "mean_by_text",
+   "positions",
+   "total",
+   "mean_by_token"
+  ],
+  "optional": [],
+  "levels": {
+   "version": [
+    "G",
+    "G-edit",
+    "H",
+    "H-edit"
+   ]
+  }
+ },
+ "risk": {
+  "rows": 172,
+  "columns": [
+   "split",
+   "method",
+   "task",
+   "policy",
+   "sign",
+   "cut",
+   "auc",
+   "f1",
+   "tpr05",
+   "tpr05_pruned",
+   "n",
+   "positive",
+   "tp",
+   "fp",
+   "fpr",
+   "recall"
+  ],
+  "key": [
+   "split",
+   "method",
+   "task",
+   "policy"
+  ],
+  "numeric": [
+   "sign",
+   "cut",
+   "auc",
+   "f1",
+   "tpr05",
+   "tpr05_pruned",
+   "n",
+   "positive",
+   "tp",
+   "fp",
+   "fpr",
+   "recall"
+  ],
+  "optional": [],
+  "levels": {
+   "split": [
+    "dev",
+    "matched",
+    "parent",
+    "test"
+   ],
+   "method": [
+    "binoculars",
+    "cpd",
+    "crc",
+    "eq7",
+    "fast",
+    "r0",
+    "remove_shape",
+    "remove_slope",
+    "tdp"
+   ],
+   "task": [
+    "H1",
+    "H2",
+    "H3",
+    "R2"
+   ],
+   "policy": [
+    "DEV05",
+    "F1"
+   ]
+  }
+ },
+ "selection": {
+  "rows": 25,
+  "columns": [
+   "endpoint",
+   "tdp",
+   "no_slope",
+   "no_shape",
+   "only_offset",
+   "constant_time",
+   "r0",
+   "eq7"
+  ],
+  "key": [
+   "endpoint"
+  ],
+  "numeric": [
+   "tdp",
+   "no_slope",
+   "no_shape",
+   "only_offset",
+   "constant_time",
+   "r0",
+   "eq7"
+  ],
+  "optional": [],
+  "levels": {
+   "endpoint": [
+    "H1_ALL_auc",
+    "H1_ALL_f1",
+    "H1_arxiv_auc",
+    "H1_news_auc",
+    "H1_writing_auc",
+    "H2_ALL_auc",
+    "H2_ALL_f1",
+    "H2_arxiv_auc",
+    "H2_news_auc",
+    "H2_writing_auc",
+    "H3_ALL_auc",
+    "H3_ALL_f1",
+    "H3_arxiv_auc",
+    "H3_news_auc",
+    "H3_writing_auc",
+    "R2_ALL_auc",
+    "R2_ALL_f1",
+    "R2_abstracts_auc",
+    "R2_books_auc",
+    "R2_news_auc",
+    "R2_poetry_auc",
+    "R2_recipes_auc",
+    "R2_reddit_auc",
+    "R2_reviews_auc",
+    "R2_wiki_auc"
+   ]
+  }
+ },
+ "small_essay": {
+  "rows": 24,
+  "columns": [
+   "task",
+   "cohort",
+   "method",
+   "policy",
+   "n",
+   "fp",
+   "fpr",
+   "low",
+   "high"
+  ],
+  "key": [
+   "task",
+   "method",
+   "policy",
+   "cohort"
+  ],
+  "numeric": [
+   "n",
+   "fp",
+   "fpr",
+   "low",
+   "high"
+  ],
+  "optional": [],
+  "levels": {
+   "task": [
+    "H1",
+    "R2"
+   ],
+   "method": [
+    "crc",
+    "r0",
+    "tdp"
+   ],
+   "policy": [
+    "DEV05",
+    "F1"
+   ],
+   "cohort": [
+    "Hewlett",
+    "TOEFL"
+   ]
+  }
+ },
+ "small_inputs": {
+  "rows": 8,
+  "columns": [
+   "split",
+   "n",
+   "unique",
+   "dev_overlap",
+   "historical_overlap"
+  ],
+  "key": [
+   "split"
+  ],
+  "numeric": [
+   "n",
+   "unique",
+   "dev_overlap",
+   "historical_overlap"
+  ],
+  "optional": [],
+  "levels": {
+   "split": [
+    "E_all",
+    "H_dev",
+    "H_test",
+    "R_dev",
+    "R_test",
+    "essay",
+    "matched",
+    "parent"
+   ]
+  }
+ },
+ "small_intervals": {
+  "rows": 36,
+  "columns": [
+   "split",
+   "reference",
+   "metric",
+   "new",
+   "old",
+   "delta_pp",
+   "low",
+   "high"
+  ],
+  "key": [
+   "split",
+   "reference",
+   "metric"
+  ],
+  "numeric": [
+   "new",
+   "old",
+   "delta_pp",
+   "low",
+   "high"
+  ],
+  "optional": [],
+  "levels": {
+   "split": [
+    "E_all",
+    "H1",
+    "H2",
+    "H3",
+    "R2",
+    "macro",
+    "matched",
+    "parent"
+   ],
+   "reference": [
+    "crc",
+    "r0"
+   ],
+   "metric": [
+    "auc",
+    "concordance",
+    "f1"
+   ]
+  }
+ },
+ "small_operating": {
+  "rows": 36,
+  "columns": [
+   "split",
+   "task",
+   "method",
+   "policy",
+   "sign",
+   "cut",
+   "auc",
+   "f1",
+   "tpr05",
+   "tpr05_pruned",
+   "n",
+   "positive",
+   "tp",
+   "fp"
+  ],
+  "key": [
+   "split",
+   "task",
+   "method",
+   "policy"
+  ],
+  "numeric": [
+   "sign",
+   "cut",
+   "auc",
+   "f1",
+   "tpr05",
+   "tpr05_pruned",
+   "n",
+   "positive",
+   "tp",
+   "fp"
+  ],
+  "optional": [],
+  "levels": {
+   "split": [
+    "H_test",
+    "R_test",
+    "matched",
+    "parent"
+   ],
+   "task": [
+    "H1",
+    "H2",
+    "H3",
+    "R2"
+   ],
+   "method": [
+    "crc",
+    "r0",
+    "tdp"
+   ],
+   "policy": [
+    "DEV05",
+    "F1"
+   ]
+  }
+ },
+ "source_groups": {
+  "rows": 4,
+  "columns": [
+   "grouping",
+   "split",
+   "groups",
+   "shared",
+   "overlap",
+   "n",
+   "strict_superset"
+  ],
+  "key": [
+   "grouping",
+   "split"
+  ],
+  "numeric": [
+   "groups",
+   "shared",
+   "overlap",
+   "n"
+  ],
+  "optional": [],
+  "levels": {
+   "grouping": [
+    "source",
+    "source_and_duplicates"
+   ],
+   "split": [
+    "R_dev",
+    "R_test"
+   ]
+  }
+ },
+ "source_intervals": {
+  "rows": 60,
+  "columns": [
+   "method",
+   "reference",
+   "groups",
+   "task",
+   "statistic",
+   "draws",
+   "new",
+   "old",
+   "delta_pp",
+   "low",
+   "median",
+   "high",
+   "grouping",
+   "policy",
+   "stratified"
+  ],
+  "key": [
+   "grouping",
+   "policy",
+   "task",
+   "method",
+   "reference",
+   "statistic"
+  ],
+  "numeric": [
+   "draws",
+   "new",
+   "old",
+   "delta_pp",
+   "low",
+   "median",
+   "high"
+  ],
+  "optional": [],
+  "levels": {
+   "grouping": [
+    "source"
+   ],
+   "policy": [
+    "excluded",
+    "full"
+   ],
+   "task": [
+    "H1",
+    "H2",
+    "H3",
+    "R2",
+    "macro"
+   ],
+   "method": [
+    "tdp"
+   ],
+   "reference": [
+    "crc",
+    "eq7",
+    "r0"
+   ],
+   "statistic": [
+    "auc",
+    "f1"
+   ]
+  }
+ },
+ "source_scores": {
+  "rows": 192,
+  "columns": [
+   "grouping",
+   "policy",
+   "task",
+   "domain",
+   "method",
+   "cut",
+   "sign",
+   "auc",
+   "f1",
+   "tpr05",
+   "tpr05_pruned",
+   "n",
+   "positive",
+   "tp",
+   "fp"
+  ],
+  "key": [
+   "grouping",
+   "policy",
+   "task",
+   "domain",
+   "method"
+  ],
+  "numeric": [
+   "cut",
+   "sign",
+   "auc",
+   "f1",
+   "tpr05",
+   "tpr05_pruned",
+   "n",
+   "positive",
+   "tp",
+   "fp"
+  ],
+  "optional": [],
+  "levels": {
+   "grouping": [
+    "source"
+   ],
+   "policy": [
+    "excluded",
+    "full"
+   ],
+   "task": [
+    "H1",
+    "H2",
+    "H3",
+    "R2"
+   ],
+   "domain": [
+    "ALL",
+    "abstracts",
+    "arxiv",
+    "books",
+    "essay",
+    "news",
+    "poetry",
+    "recipes",
+    "reddit",
+    "reviews",
+    "wiki",
+    "writing"
+   ],
+   "method": [
+    "crc",
+    "eq7",
+    "r0",
+    "tdp"
+   ]
+  }
+ },
+ "subgroup_intervals": {
+  "rows": 36,
+  "columns": [
+   "view",
+   "category",
+   "stratum",
+   "reference",
+   "n_sources",
+   "delta_pp",
+   "lower_pp",
+   "upper_pp",
+   "draws",
+   "seed"
+  ],
+  "key": [
+   "view",
+   "category",
+   "stratum",
+   "reference"
+  ],
+  "numeric": [
+   "n_sources",
+   "delta_pp",
+   "lower_pp",
+   "upper_pp",
+   "draws",
+   "seed"
+  ],
+  "optional": [],
+  "levels": {
+   "view": [
+    "matched",
+    "parent"
+   ],
+   "category": [
+    "common_generators",
+    "generator",
+    "repeat"
+   ],
+   "stratum": [
+    "chatgpt",
+    "cohere",
+    "cohere-chat",
+    "gpt2",
+    "gpt3",
+    "gpt4",
+    "llama-chat",
+    "mistral",
+    "mistral-chat",
+    "mpt",
+    "mpt-chat",
+    "no",
+    "yes",
+    "yes-minus-no"
+   ],
+   "reference": [
+    "r0",
+    "remove_shape",
+    "remove_slope"
+   ]
+  }
+ },
+ "timing_summary": {
+  "rows": 4,
+  "columns": [
+   "method",
+   "n_texts",
+   "forward_calls",
+   "n_runs",
+   "median_length",
+   "p95_length",
+   "median_ms",
+   "mean_ms",
+   "p95_ms",
+   "peak_mib",
+   "reserved_mib"
+  ],
+  "key": [
+   "method"
+  ],
+  "numeric": [
+   "n_texts",
+   "forward_calls",
+   "n_runs",
+   "median_length",
+   "p95_length",
+   "median_ms",
+   "mean_ms",
+   "p95_ms",
+   "peak_mib",
+   "reserved_mib"
+  ],
+  "optional": [],
+  "levels": {
+   "method": [
+    "cpd",
+    "crc",
+    "r0",
+    "tdp"
+   ]
+  }
+ },
+ "transfer": {
+  "rows": 217,
+  "columns": [
+   "split",
+   "calibration",
+   "method",
+   "domain",
+   "model",
+   "sign",
+   "cut",
+   "auc",
+   "f1",
+   "tpr05",
+   "tpr05_pruned",
+   "n",
+   "positive",
+   "tp",
+   "fp",
+   "fpr"
+  ],
+  "key": [
+   "split",
+   "calibration",
+   "method",
+   "domain",
+   "model"
+  ],
+  "numeric": [
+   "sign",
+   "cut",
+   "auc",
+   "f1",
+   "tpr05",
+   "tpr05_pruned",
+   "n",
+   "positive",
+   "tp",
+   "fp",
+   "fpr"
+  ],
+  "optional": [],
+  "levels": {
+   "split": [
+    "E_all",
+    "X_ar",
+    "X_es",
+    "X_fr",
+    "X_zh"
+   ],
+   "calibration": [
+    "H1",
+    "H2",
+    "H3",
+    "R2"
+   ],
+   "method": [
+    "binoculars",
+    "cpd",
+    "crc",
+    "eq7",
+    "fast",
+    "location",
+    "r0",
+    "remove_shape",
+    "remove_slope",
+    "tdp",
+    "uniform_time"
+   ],
+   "domain": [
+    "ALL",
+    "writing",
+    "xsum"
+   ],
+   "model": [
+    "ALL",
+    "Meta-Llama-3.3-70B-Instruct",
+    "chatgpt-4o-latest",
+    "claude-3-5-sonnet-20241022",
+    "gemini-1.5-flash-latest"
+   ]
+  }
+ },
+ "transfer_ci": {
+  "rows": 56,
+  "columns": [
+   "split",
+   "task",
+   "reference",
+   "metric",
+   "groups",
+   "new",
+   "old",
+   "gain",
+   "low",
+   "high"
+  ],
+  "key": [
+   "split",
+   "task",
+   "reference",
+   "metric"
+  ],
+  "numeric": [
+   "groups",
+   "new",
+   "old",
+   "gain",
+   "low",
+   "high"
+  ],
+  "optional": [],
+  "levels": {
+   "split": [
+    "E_all",
+    "X_ar",
+    "X_es",
+    "X_fr",
+    "X_zh",
+    "news_other"
+   ],
+   "task": [
+    "H1",
+    "H2",
+    "H3",
+    "R2",
+    "macro"
+   ],
+   "reference": [
+    "crc",
+    "r0"
+   ],
+   "metric": [
+    "auc",
+    "f1"
+   ]
+  }
+ },
+ "version_stats": {
+  "rows": 200,
+  "columns": [
+   "domain",
+   "version",
+   "statistic",
+   "n",
+   "mean",
+   "median",
+   "q90"
+  ],
+  "key": [
+   "domain",
+   "version",
+   "statistic"
+  ],
+  "numeric": [
+   "n",
+   "mean",
+   "median",
+   "q90"
+  ],
+  "optional": [],
+  "levels": {
+   "domain": [
+    "ALL",
+    "arxiv",
+    "essay",
+    "news",
+    "writing"
+   ],
+   "version": [
+    "G",
+    "G-edit",
+    "H",
+    "H-edit"
+   ],
+   "statistic": [
+    "contraction",
+    "increment",
+    "intercept",
+    "location",
+    "nts",
+    "score",
+    "shape_on",
+    "slope",
+    "slope_increment",
+    "slope_on"
+   ]
+  }
+ }
+}

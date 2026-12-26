@@ -1,0 +1,27 @@
+{
+  "seed": 742711,
+  "source_candidates": 7240,
+  "components": 7191,
+  "excluded": {
+    "old_text": 5,
+    "old_prefix": 4,
+    "too_short": 1
+  },
+  "blocked": 7,
+  "eligible": {
+    "news": 968,
+    "books": 994,
+    "wiki": 996,
+    "abstracts": 970,
+    "reddit": 1012,
+    "recipes": 993,
+    "poetry": 935,
+    "reviews": 316
+  },
+  "domains": 8,
+  "pairs_per_domain": 158,
+  "retained_pairs": 1264,
+  "spare": 5920,
+  "old_input_overlap": 0,
+  "old_normalized_overlap": 0
+}

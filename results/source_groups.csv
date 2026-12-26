@@ -1,0 +1,5 @@
+grouping,split,groups,shared,overlap,n,strict_superset
+source,R_dev,3479,892,1034,4000,True
+source,R_test,3460,892,1045,4000,True
+source_and_duplicates,R_dev,3479,892,1034,4000,True
+source_and_duplicates,R_test,3460,892,1045,4000,True
