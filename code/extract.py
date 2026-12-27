@@ -13,7 +13,7 @@ import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 from features import trace, COLS
 from benchmark import SPLITS, rows
-from detectors import encode, source_nts, cpd_one
+from detectors import encode, source_nts
 from candidate_suite import summarize
 from thermal import score_logits
 from explanations import tilt_summary
@@ -32,7 +32,7 @@ def texts(nts, key, panel):
 
 
 @torch.inference_mode()
-def single(model, seq, cpd=True, check=False):
+def single(model, seq, check=False):
     if (
         model.training
         or seq.ndim != 1
@@ -51,8 +51,6 @@ def single(model, seq, cpd=True, check=False):
     mat = trace(z, y, torch.ones_like(y, dtype=torch.float16))
     s = source_nts(z[0], y[0])
     aux = [s]
-    if cpd:
-        aux.append(cpd_one(model, ids, z[0]))
     if not np.isfinite(aux).all():
         raise ArithmeticError("nonfinite reference")
     if check:
@@ -66,7 +64,6 @@ def blocks(model, tk, key, docs, out):
     path = out / key
     path.mkdir(parents=True, exist_ok=True)
     size = 48 if key == "panel" else 192
-    cpd = not key.startswith("X_")
     for i in range(0, len(docs), size):
         j = min(len(docs), i + size)
         seqs = [encode(tk, t) for t in docs[i:j]]
@@ -74,7 +71,7 @@ def blocks(model, tk, key, docs, out):
         ids = np.concatenate([x.numpy() for x in seqs])
         p = path / f"chunk-{i:05d}.npz"
         if not p.exists():
-            seq = [single(model, x, cpd, k == 0) for k, x in enumerate(seqs)]
+            seq = [single(model, x, check=k == 0) for k, x in enumerate(seqs)]
             features = np.concatenate([t[0] for t in seq])
             values = np.asarray([t[1] for t in seq])
             part = p.with_suffix(".partial")
@@ -95,7 +92,7 @@ def blocks(model, tk, key, docs, out):
             mat = z["mat"]
             aux = z["aux"]
             assert mat.shape == (len(ids) - len(seqs), len(COLS))
-            assert aux.shape == (len(seqs), 1 + int(cpd)) and np.isfinite(aux).all()
+            assert aux.shape == (len(seqs), 1) and np.isfinite(aux).all()
             yield mat, aux, ids, ptr
         print(key, i, j, flush=True)
 
@@ -112,8 +109,6 @@ def condense(stream, key, out, expected):
             raise ValueError("alignment")
         q, detail = summarize(mat, COLS, d)
         q["r0"] = aux[:, 0]
-        if not key.startswith("X_"):
-            q["cpd"] = aux[:, 1]
         vals.append(q)
         summary.append(detail)
         encoded.append(ids)

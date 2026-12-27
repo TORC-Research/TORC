@@ -45,7 +45,7 @@ def self_consistent_part(t):
 def self_consistent_interval(t):
     """The difference matches its two values, but the reference is another method."""
     i = at(t, split="matched", reference="r0", metric="auc")
-    t.loc[i, "old"] = t.loc[at(t, split="matched", reference="crc", metric="auc"), "old"]
+    t.loc[i, "old"] = t.loc[at(t, split="matched", reference="eq7", metric="auc"), "old"]
     t.loc[i, "delta_pp"] = 100 * (t.loc[i, "new"] - t.loc[i, "old"])
     return t
 
@@ -53,7 +53,7 @@ def self_consistent_interval(t):
 CASES = {
     "missing row": ("new_aggregate", lambda t: t.drop(index=at(t, **POOL))),
     "replaced row": ("new_aggregate", lambda t: pd.concat([t.iloc[1:], t.iloc[[5]]])),
-    "missing method": ("historical_all", lambda t: t[t.method != "cpd"]),
+    "missing method": ("historical_all", lambda t: t[t.method != "fast"]),
     "missing column": ("risk", lambda t: t.drop(columns="recall")),
     "missing value": put("new_intervals", "low", np.nan, split="matched", reference="r0", metric="auc"),
     "infinite value": put("transfer_ci", "high", np.inf, split="E_all", reference="r0", metric="auc"),

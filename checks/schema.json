@@ -176,7 +176,7 @@
   }
  },
  "cuts": {
-  "rows": 164,
+  "rows": 156,
   "columns": [
    "method",
    "task",
@@ -201,8 +201,6 @@
     "binoculars",
     "broken_context",
     "broken_time",
-    "cpd",
-    "crc",
     "dispersion",
     "early",
     "entropy",
@@ -247,7 +245,7 @@
   }
  },
  "domain_intervals": {
-  "rows": 18,
+  "rows": 9,
   "columns": [
    "reference",
    "domain",
@@ -267,7 +265,6 @@
   "optional": [],
   "levels": {
    "reference": [
-    "crc",
     "r0"
    ],
    "domain": [
@@ -521,8 +518,6 @@
    "candidate",
    "r0",
    "eq7",
-   "crc",
-   "cpd",
    "half",
    "strict_win",
    "gain_pp"
@@ -537,8 +532,6 @@
    "candidate",
    "r0",
    "eq7",
-   "crc",
-   "cpd",
    "half",
    "gain_pp"
   ],
@@ -570,7 +563,7 @@
   }
  },
  "historical_all": {
-  "rows": 984,
+  "rows": 936,
   "columns": [
    "method",
    "task",
@@ -613,8 +606,6 @@
     "binoculars",
     "broken_context",
     "broken_time",
-    "cpd",
-    "crc",
     "dispersion",
     "early",
     "entropy",
@@ -673,7 +664,7 @@
   }
  },
  "historical_intervals": {
-  "rows": 160,
+  "rows": 140,
   "columns": [
    "method",
    "reference",
@@ -712,8 +703,6 @@
     "binoculars",
     "broken_context",
     "broken_time",
-    "cpd",
-    "crc",
     "eq7",
     "fast",
     "free",
@@ -740,7 +729,7 @@
   }
  },
  "historical_means": {
-  "rows": 41,
+  "rows": 39,
   "columns": [
    "method",
    "auc",
@@ -767,8 +756,6 @@
     "binoculars",
     "broken_context",
     "broken_time",
-    "cpd",
-    "crc",
     "dispersion",
     "early",
     "entropy",
@@ -841,7 +828,7 @@
   }
  },
  "human_risk": {
-  "rows": 48,
+  "rows": 24,
   "columns": [
    "task",
    "method",
@@ -877,8 +864,6 @@
     "R2"
    ],
    "method": [
-    "cpd",
-    "crc",
     "r0",
     "tdp"
    ],
@@ -1061,7 +1046,7 @@
   }
  },
  "new_aggregate": {
-  "rows": 1304,
+  "rows": 1182,
   "columns": [
    "split",
    "category",
@@ -1163,8 +1148,6 @@
     "avglogp",
     "broken_context",
     "broken_time",
-    "cpd",
-    "crc",
     "dispersion",
     "early",
     "entropy",
@@ -1202,7 +1185,7 @@
   }
  },
  "new_effects": {
-  "rows": 39,
+  "rows": 33,
   "columns": [
    "ref",
    "metric",
@@ -1228,8 +1211,6 @@
    "ref": [
     "broken_context",
     "broken_time",
-    "cpd",
-    "crc",
     "eq7",
     "free",
     "location",
@@ -1248,7 +1229,7 @@
   }
  },
  "new_intervals": {
-  "rows": 78,
+  "rows": 66,
   "columns": [
    "split",
    "method",
@@ -1291,8 +1272,6 @@
    "reference": [
     "broken_context",
     "broken_time",
-    "cpd",
-    "crc",
     "eq7",
     "free",
     "location",
@@ -1311,7 +1290,7 @@
   }
  },
  "origin_contrasts": {
-  "rows": 200,
+  "rows": 160,
   "columns": [
    "domain",
    "negative",
@@ -1358,8 +1337,6 @@
     "G-edit"
    ],
    "method": [
-    "cpd",
-    "crc",
     "eq7",
     "free",
     "location",
@@ -1493,7 +1470,7 @@
   }
  },
  "risk": {
-  "rows": 172,
+  "rows": 132,
   "columns": [
    "split",
    "method",
@@ -1542,8 +1519,6 @@
    ],
    "method": [
     "binoculars",
-    "cpd",
-    "crc",
     "eq7",
     "fast",
     "r0",
@@ -1619,7 +1594,7 @@
   }
  },
  "small_essay": {
-  "rows": 24,
+  "rows": 16,
   "columns": [
    "task",
    "cohort",
@@ -1651,7 +1626,6 @@
     "R2"
    ],
    "method": [
-    "crc",
     "r0",
     "tdp"
    ],
@@ -1698,7 +1672,7 @@
   }
  },
  "small_intervals": {
-  "rows": 36,
+  "rows": 18,
   "columns": [
    "split",
    "reference",
@@ -1734,7 +1708,6 @@
     "parent"
    ],
    "reference": [
-    "crc",
     "r0"
    ],
    "metric": [
@@ -1745,7 +1718,7 @@
   }
  },
  "small_operating": {
-  "rows": 36,
+  "rows": 24,
   "columns": [
    "split",
    "task",
@@ -1795,7 +1768,6 @@
     "R2"
    ],
    "method": [
-    "crc",
     "r0",
     "tdp"
    ],
@@ -1839,7 +1811,7 @@
   }
  },
  "source_intervals": {
-  "rows": 60,
+  "rows": 40,
   "columns": [
    "method",
    "reference",
@@ -1894,7 +1866,6 @@
     "tdp"
    ],
    "reference": [
-    "crc",
     "eq7",
     "r0"
    ],
@@ -1905,7 +1876,7 @@
   }
  },
  "source_scores": {
-  "rows": 192,
+  "rows": 144,
   "columns": [
    "grouping",
    "policy",
@@ -1972,7 +1943,6 @@
     "writing"
    ],
    "method": [
-    "crc",
     "eq7",
     "r0",
     "tdp"
@@ -2042,7 +2012,7 @@
   }
  },
  "timing_summary": {
-  "rows": 4,
+  "rows": 2,
   "columns": [
    "method",
    "n_texts",
@@ -2074,15 +2044,13 @@
   "optional": [],
   "levels": {
    "method": [
-    "cpd",
-    "crc",
     "r0",
     "tdp"
    ]
   }
  },
  "transfer": {
-  "rows": 217,
+  "rows": 183,
   "columns": [
    "split",
    "calibration",
@@ -2138,8 +2106,6 @@
    ],
    "method": [
     "binoculars",
-    "cpd",
-    "crc",
     "eq7",
     "fast",
     "location",
@@ -2164,7 +2130,7 @@
   }
  },
  "transfer_ci": {
-  "rows": 56,
+  "rows": 28,
   "columns": [
    "split",
    "task",
@@ -2209,7 +2175,6 @@
     "macro"
    ],
    "reference": [
-    "crc",
     "r0"
    ],
    "metric": [

@@ -111,9 +111,7 @@ def risks(nts, cache, dual, data, cfg):
             for m in [
                 "r0",
                 "eq7",
-                "crc",
                 "tdp",
-                "cpd",
                 "remove_shape",
                 "remove_slope",
                 "fast",

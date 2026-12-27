@@ -3,7 +3,6 @@
 import numpy as np, pandas as pd
 from dataclasses import replace
 from thermal import Settings, profile, GAP
-from rank_contrast import score_many as score_crc
 
 OPT = Settings()
 CHOICES = {
@@ -29,7 +28,7 @@ CHOICES = {
     "shape_greater": replace(OPT, dispersion_scale=1.5),
 }
 CORE = ["tdp", "remove_slope", "remove_shape", "location", "uniform_time", "free"]
-REF = ["r0", "meanstd", "eq7", "crc", "cpd"]
+REF = ["r0", "meanstd", "eq7"]
 CONTROL = ["fastsame", "avglogp", "negentropy", "neglogrank", "lrr_mid", "temp07"]
 
 
@@ -92,7 +91,6 @@ def controls(x, ptr):
     lp = avg(x["logp"])
     assert np.all(rank > 0)
     return dict(
-        crc=score_crc(x, o),
         meanstd=num / sd,
         eq7=num / joint,
         fastsame=avg(r) * np.sqrt(L / avg(v)),

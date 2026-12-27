@@ -36,15 +36,6 @@
         "experiments/utils.py": "902882c1bc41cdfecf57c579624bf43d5793d6bd"
       }
     },
-    "cpd": {
-      "repository": "https://github.com/BUPT-tyf/CPD",
-      "revision": "59003df3492445369aa52dc05fb0a3f7245e3ad8",
-      "files": {
-        "CPD.py": "0e628217d18cb4a430ba0857a37c10bf785193d5",
-        "cpd_cache.py": "335fb6d5fb2fe7ebfe6b25ac1232c4e7e4c43573",
-        "cpd_paths.py": "1eaa92b80b3da79612d54e6cb4f4da9c5bc82795"
-      }
-    },
     "essays": {
       "repository": "https://github.com/Weixin-Liang/ChatGPT-Detector-Bias",
       "revision": "1d05ed8242d4694a0ed7b73a79c52be8864470f9",

@@ -11,8 +11,6 @@ REPORT = (
     "tdp",
     "r0",
     "eq7",
-    "crc",
-    "cpd",
     "remove_slope",
     "remove_shape",
     "location",

@@ -37,8 +37,6 @@ def edit_structure(records, pred, detail, cfg):
         "tdp",
         "r0",
         "eq7",
-        "crc",
-        "cpd",
         "remove_shape",
         "remove_slope",
         "location",

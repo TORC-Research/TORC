@@ -15,21 +15,6 @@
   "expect": 0.8683
  },
  {
-  "id": "matched-crc",
-  "says": "Matched sample, pooled AUROC of MoTaR",
-  "file": "new_aggregate",
-  "where": {
-   "split": "matched",
-   "category": "pooled",
-   "stratum": "ALL",
-   "method": "crc"
-  },
-  "value": "auc",
-  "scale": 1,
-  "digits": 4,
-  "expect": 0.9102
- },
- {
   "id": "matched-tdp",
   "says": "Matched sample, pooled AUROC of TORC",
   "file": "new_aggregate",
@@ -45,21 +30,6 @@
   "expect": 0.9023
  },
  {
-  "id": "matched-cpd",
-  "says": "Matched sample, pooled AUROC of CPD",
-  "file": "new_aggregate",
-  "where": {
-   "split": "matched",
-   "category": "pooled",
-   "stratum": "ALL",
-   "method": "cpd"
-  },
-  "value": "auc",
-  "scale": 1,
-  "digits": 4,
-  "expect": 0.7764
- },
- {
   "id": "parent-r0",
   "says": "Unmodified parents, pooled AUROC of NTS",
   "file": "new_aggregate",
@@ -73,21 +43,6 @@
   "scale": 1,
   "digits": 4,
   "expect": 0.9416
- },
- {
-  "id": "parent-crc",
-  "says": "Unmodified parents, pooled AUROC of MoTaR",
-  "file": "new_aggregate",
-  "where": {
-   "split": "parent",
-   "category": "pooled",
-   "stratum": "ALL",
-   "method": "crc"
-  },
-  "value": "auc",
-  "scale": 1,
-  "digits": 4,
-  "expect": 0.9774
  },
  {
   "id": "parent-tdp",
@@ -120,24 +75,6 @@
   "interval": [
    2.52,
    4.3
-  ]
- },
- {
-  "id": "matched-loss-motar",
-  "says": "Matched sample, TORC minus MoTaR in AUROC points",
-  "file": "new_intervals",
-  "where": {
-   "split": "matched",
-   "reference": "crc",
-   "metric": "auc"
-  },
-  "value": "delta_pp",
-  "scale": 1,
-  "digits": 2,
-  "expect": -0.79,
-  "interval": [
-   -1.43,
-   -0.19
   ]
  },
  {
@@ -357,42 +294,6 @@
   ]
  },
  {
-  "id": "benchmark-motar",
-  "says": "Known benchmark, mean over four tasks, TORC minus MoTaR",
-  "file": "historical_intervals",
-  "where": {
-   "task": "macro",
-   "reference": "crc",
-   "statistic": "auc"
-  },
-  "value": "delta_pp",
-  "scale": 1,
-  "digits": 2,
-  "expect": 0.37,
-  "interval": [
-   0.05,
-   0.67
-  ]
- },
- {
-  "id": "benchmark-cpd-l1",
-  "says": "HART Level 1, TORC minus CPD",
-  "file": "historical_intervals",
-  "where": {
-   "task": "H1",
-   "reference": "cpd",
-   "statistic": "auc"
-  },
-  "value": "delta_pp",
-  "scale": 1,
-  "digits": 2,
-  "expect": -4.19,
-  "interval": [
-   -5.32,
-   -3.04
-  ]
- },
- {
   "id": "contraction-hart2",
   "says": "Effect of contraction on HART Level 2",
   "file": "historical_intervals",
@@ -441,21 +342,6 @@
   "expect": 72.25
  },
  {
-  "id": "edited-cpd",
-  "says": "Edited drafts from one source ordered correctly by CPD, percent",
-  "file": "origin_contrasts",
-  "where": {
-   "domain": "ALL",
-   "negative": "H-edit",
-   "positive": "G-edit",
-   "method": "cpd"
-  },
-  "value": "same_source",
-  "scale": 100,
-  "digits": 2,
-  "expect": 77.6
- },
- {
   "id": "evobench",
   "says": "EvoBench, TORC minus NTS",
   "file": "transfer_ci",
@@ -489,24 +375,6 @@
   "interval": [
    -2.54,
    -1.16
-  ]
- },
- {
-  "id": "small-motar",
-  "says": "Qwen2.5-0.5B, benchmark mean, TORC minus MoTaR",
-  "file": "small_intervals",
-  "where": {
-   "split": "macro",
-   "reference": "crc",
-   "metric": "auc"
-  },
-  "value": "delta_pp",
-  "scale": 1,
-  "digits": 2,
-  "expect": -3.25,
-  "interval": [
-   -3.88,
-   -2.62
   ]
  },
  {

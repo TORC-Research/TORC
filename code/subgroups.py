@@ -70,7 +70,7 @@ def analyze(view, pred, meta, rules, shared=False, seed=SEED, steps=STEPS):
     return pd.DataFrame(out)
 
 
-def domains(pred, meta, rules, references=("r0", "crc"), seed=SEED, steps=STEPS):
+def domains(pred, meta, rules, references=("r0",), seed=SEED, steps=STEPS):
     """Differences within each domain, and their unweighted mean over domains."""
     y, w, side = meta.machine.to_numpy(), draws(meta, seed, steps), meta.domain.to_numpy()
     out = []
@@ -89,7 +89,7 @@ def main():
         p.add_argument("--" + k, type=Path, required=True)
     a = p.parse_args()
     cuts = pd.read_csv(a.cuts, float_precision="round_trip").query("task == 'R2'").set_index("method")
-    rules = {m: (int(cuts.loc[m, "sign"]), float(cuts.loc[m, "cut"])) for m in ("tdp", "r0", "crc", "remove_slope", "remove_shape")}
+    rules = {m: (int(cuts.loc[m, "sign"]), float(cuts.loc[m, "cut"])) for m in ("tdp", "r0", "remove_slope", "remove_shape")}
     scores = pd.read_csv(a.cache / "panel.csv", float_precision="round_trip")
     parts = []
     with np.load(a.panel / "mapping.npz", allow_pickle=False) as index:

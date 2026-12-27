@@ -86,7 +86,6 @@ def main():
         names = [
             "r0",
             "tdp",
-            "crc",
             "eq7",
             "remove_shape",
             "remove_slope",
@@ -95,7 +94,7 @@ def main():
         ]
         if i == 0:
             y = dict(R2=np.asarray([x["label"] for x in rec]))
-            names += ["fast", "binoculars", "cpd"]
+            names += ["fast", "binoculars"]
         else:
             y = {t: target(t, rec) for t in ["H3", "H2", "H1"]}
         out.extend(values(key, rec, y, z[names], cfg))
@@ -105,7 +104,7 @@ def main():
         pack = []
         center = []
         for t in y:
-            for nm in ["tdp", "r0", "crc"]:
+            for nm in ["tdp", "r0"]:
                 u = z[nm].values
                 model = cfg[nm, t]
                 stat = metrics(y[t], u, model)
@@ -116,8 +115,8 @@ def main():
         for batch in range(64):
             w = bootstrap_groups(g, dom, 64, rng)
             boot.append(np.stack([curves(w, r) for r in pack], axis=1))
-        fitmat = np.asarray(center).reshape(len(y), 3, 2)
-        samples = np.concatenate(boot).reshape(4096, len(y), 3, 2)
+        fitmat = np.asarray(center).reshape(len(y), 2, 2)
+        samples = np.concatenate(boot).reshape(4096, len(y), 2, 2)
         if i > 0:
             draws.append(samples)
             points.append(fitmat)
@@ -136,7 +135,7 @@ def main():
 
 def write(rows, key, tasks, samp, pnt, n):
     for j, t in enumerate(tasks):
-        for r, ref in enumerate(["r0", "crc"], start=1):
+        for r, ref in enumerate(["r0"], start=1):
             for w, what in enumerate(["auc", "f1"]):
                 delta = (samp[:, j, 0, w] - samp[:, j, r, w]) * 100.0
                 lo, hi = np.quantile(delta, [0.025, 0.975])

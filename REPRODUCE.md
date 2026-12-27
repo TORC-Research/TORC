@@ -44,7 +44,7 @@ for tag, spec in index['models'].items():
 PY
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
 python code/check_assets.py --nts "$ASSETS/nts" --essays "$ASSETS/essays" \
-  --cpd "$ASSETS/cpd" --falcon "$ASSETS/falcon" \
+  --falcon "$ASSETS/falcon" \
   --instruct "$ASSETS/instruct" --q05 "$ASSETS/q05"
 ```
 

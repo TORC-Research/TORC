@@ -23,8 +23,6 @@ DRAWN = [
     "tdp",
     "r0",
     "eq7",
-    "crc",
-    "cpd",
     "remove_shape",
     "remove_slope",
     "location",
@@ -137,8 +135,6 @@ def old_table(cells):
             candidate=value("tdp"),
             r0=value("r0"),
             eq7=value("eq7"),
-            crc=value("crc"),
-            cpd=value("cpd"),
             half=h,
         )
         res["strict_win"] = (
@@ -241,7 +237,7 @@ def main():
                 for r in split(t, f[k], y[k][t], v[k][m].values, cfg[m, t])
             )
     cells = pd.DataFrame(data)
-    assert len(cells) == 41 * 24
+    assert len(cells) == 39 * 24 and cells.method.nunique() == 39
     table, gate, means = old_table(cells)
     for name, d in [
         ("historical_all", cells),
@@ -259,7 +255,7 @@ def main():
         y,
         v,
         frame,
-        ["r0", "eq7", "crc"],
+        ["r0", "eq7"],
         "tdp",
         variants=["source"],
         draws=4096,

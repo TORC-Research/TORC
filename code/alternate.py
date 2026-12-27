@@ -12,11 +12,10 @@ import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 from detectors import encode, source_nts
 from thermal import score_logits
-from rank_contrast import score_logits as rank_score
 from benchmark import rows
 from human import entries
 
-KEYS = ("r0", "tdp", "crc")
+KEYS = ("r0", "tdp")
 SPLIT_ORDER = (
     "R_dev",
     "H_dev",
@@ -45,7 +44,7 @@ def one(m, ids):
     if logits.dtype != torch.bfloat16 or logits.shape[0] != len(y):
         raise ValueError("unexpected logits")
     scores = np.array(
-        [source_nts(logits, y), score_logits(logits, y), rank_score(logits, y)]
+        [source_nts(logits, y), score_logits(logits, y)]
     )
     if not np.isfinite(scores).all():
         raise FloatingPointError("nonfinite proxy score")

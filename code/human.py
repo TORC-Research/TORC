@@ -7,13 +7,12 @@ import numpy as np
 import pandas as pd
 import torch
 from thermal import score_logits, moments, profile
-from detectors import source_nts, cpd_one, encode
-from rank_contrast import score_logits as crc
+from detectors import source_nts, encode
 from operating import wilson, low_false_positive
 from benchmark import rows, target
 from thresholds import fit
 
-METHODS = ("tdp", "r0", "crc", "cpd")
+METHODS = ("tdp", "r0")
 
 
 def entries(root):
@@ -52,8 +51,6 @@ def score_humans(model, tk, root, output):
                     n_tokens=len(ids),
                     tdp=val,
                     r0=source_nts(z, y),
-                    crc=crc(z, y),
-                    cpd=cpd_one(model, ids, z),
                 )
             )
             seen.add(t)
