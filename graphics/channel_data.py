@@ -1,61 +1,74 @@
-"""Read the per-text mean trace drawn in Figure 2. The nonlinearities precede averaging."""
+"""Read the single TORC worked example and derive all data labels and glyph coordinates."""
 
-import csv, os
+import csv, json, os
 from pathlib import Path
 import numpy as np
+from score_display import WINDOW, coordinates
 
 HERE = Path(__file__).resolve().parent
 ROOT = Path(os.environ.get("TORC_RESULTS", HERE.parent / "results"))
 W, H = 453.5, 164
-COLORS = {"L": "#17528C", "B": "#006B7D", "C": "#B83B5E"}
+COLORS = {"L": "#185387", "B": "#006B7D", "C": "#B83B5E"}
+GLYPH = 6.05
+HEIGHT = 11.4
 
 
-def records(path):
-    with path.open(encoding="utf-8") as f:
-        return list(csv.DictReader(f))
+def shortened(v, n=4):
+    return f"{v:.{n}f}".lstrip("0").replace("-0.", "−.")
+
+
+def decision(q):
+    # One common horizontal axis. The location-only score is |L+A|-A.
+    with (ROOT / "cuts.csv").open(encoding="utf-8") as f:
+        (rec,) = [r for r in csv.DictReader(f) if r["method"] == "tdp" and r["task"] == "R2"]
+    assert int(rec["sign"]) == 1
+    x = coordinates(q)[0]
+    vals = {"location": x["location"], "cut": float(rec["cut"]), "S": x["S"]}
+    assert min(vals.values()) > 0.08 and max(vals.values()) < 0.12
+    return vals, {key: 375.5 + (v - 0.08) * 70 / 0.04 for key, v in vals.items()}
+
+
+def worked():
+    return json.loads((HERE / "data/recipe_window.json").read_text())
 
 
 def values():
-    stats = [
-        r
-        for r in records(ROOT / "new_aggregate.csv")
-        if r["split"] == "matched" and r["category"] == "pooled" and r["method"] == "tdp"
-    ]
-    assert len(stats) == 1
-    score = stats[0]
-    n = int(score["n_pairs"])
-    assert int(score["n"]) == 2 * n and int(score["positive"]) == n
-    ranks = sorted(
-        [r for r in records(HERE / "data/rank_parts.csv") if r["role"] == "machine"],
-        key=lambda r: int(r["band"]),
-    )
-    assert [int(r["band"]) for r in ranks] == list(range(4)) and all(
-        int(r["n"]) == n for r in ranks
-    )
-    moments = {
-        r["term"]: float(r["mean"])
-        for r in records(HERE / "data/cohort_coordinates.csv")
-        if r["role"] == "machine" and r["split"] == "matched"
-    }
-    np.testing.assert_allclose(moments["norm"] - moments["A"], moments["S"], rtol=0, atol=1e-12)
-    np.testing.assert_allclose(moments["L"] + moments["A"], moments["u"], rtol=0, atol=1e-12)
-    np.testing.assert_allclose(sum(float(r["observed"]) for r in ranks), 1, rtol=0, atol=1e-12)
+    q = worked()
+    assert q["words"] == WINDOW.split() and q["positions"] == 300
+    start = q["first_prediction"]
+    assert 1 <= start <= q["positions"] - 3
+    parts, numer, scale = coordinates(q)
+    vals, _ = decision(q)
     labels = {
-        "header": f"1   RAID input ({n:,} machine passages)",
-        "cut": "S ≥ " + f"{float(score['cut']):.4f}".lstrip("0"),
-        "fpr": f"H {int(score['fp']) / n:.1%}",
-        "recall": f"G {int(score['tp']) / n:.1%}",
+        "header": f"1   RAID input ({q['positions'] + 1} tokens)",
+        "window": f"Positions {start}–{start + 3}",
+        "pool": f"2   Pool all {q['positions']} positions",
+        "cut": "Cut " + shortened(vals["cut"]),
+        "A": f"A = {q['totals']['e']:.3f}/(a × {scale[0]:.1f}) = " + shortened(parts["A"]),
+        "axisL": "L " + shortened(vals["location"]),
+        "axisS": "S " + shortened(vals["S"]),
+        "S": "S = " + shortened(parts["S"]),
+        "decision": "Machine" if vals["S"] >= vals["cut"] else "Human",
     }
-    labels.update({k: f"{v:.3f}".lstrip("0") for k, v in moments.items()})
-    labels["A"] = "Offset A   " + labels["A"]
-    labels["S"] = "S   " + labels["S"]
+    labels.update({k: shortened(parts[k]) for k in ("L", "B", "C", "u", "b", "c", "norm")})
+    labels.update({f"word{i}": w for i, w in enumerate(q["words"])})
+    labels.update({f"ratio{k}": f"{v:.3f}/{d:.1f}" for k, v, d in zip("LBC", numer, scale)})
+    mass = np.array(q["mass"])
+    prob = np.array(q["point_mass"])
+    assert mass.shape == (4, 5) and (mass > 0).all()
+    np.testing.assert_allclose(mass.sum(1), 1.0, rtol=0, atol=1.0e-12)
+    ix = np.searchsorted([1, 2, 5, 20], q["rank"])
+    assert (prob <= mass[np.arange(4), ix] + 2.0e-6).all()
+    single = ix < 2
+    np.testing.assert_allclose(prob[single], mass[np.arange(4), ix][single], rtol=0, atol=2.0e-6)
+    labels.update({f"prob{i}": shortened(p, 3) for i, p in enumerate(prob)})
+    local = q["terms"]
+    r, v, h, m3 = (np.asarray(local[j]) for j in ("r", "v", "h", "m3"))
+    f = h - local["center"]
+    g = r * r - v - m3 * r / v
+    weight = (np.arange(start, start + 4) - 0.5) / q["positions"]
     signed = {}
-    for j, r in enumerate(ranks):
-        labels[f"share{j}"] = f"{100 * float(r['observed']):.1f}"
-    for k in "LBC":
-        terms = [float(r[k]) for r in ranks]
-        np.testing.assert_allclose(sum(terms), moments[k], atol=1e-12, rtol=0)
-        # Each stem is linear along its own axis, centered on zero.
-        for i, v in enumerate(terms):
-            signed[f"{k}{i}"] = v / max(map(abs, terms))
-    return labels, signed, ranks
+    for k, col in zip("LBC", [r, f * r, -weight * g]):
+        assert np.isfinite(col).all() and max(abs(col)) > 0
+        signed.update({k + str(i): value / max(abs(col)) for i, value in enumerate(col)})
+    return labels, signed, (mass, ix)

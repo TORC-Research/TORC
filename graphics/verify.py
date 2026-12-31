@@ -116,7 +116,14 @@ def check_charts():
     g = h.groupby(["split", "role", "term"])
     assert len(h) == len(coords) * 39 and (h["count"] >= 0).all()
     assert g.bin.nunique().eq(39).all() and g["count"].sum().eq(1264).all()
-    vals, curves, cut = values()
+    vals, signals, (mass, groups) = values()
+    assert len(signals) == 12 and mass.shape == (4, 5) and groups.shape == (4,)
+    from channel_data import worked, decision
+
+    info = worked()
+    e, _ = decision(info)
+    assert e["location"] < e["cut"] < e["S"]
+    assert all(ok in vals.values() for ok in info["words"])
     art = Path(__file__).parent / "art"
     blocks = ET.parse(art / "fig2_contrasts.drawio").findall(".//mxCell")
     edges = [
@@ -125,6 +132,8 @@ def check_charts():
     expected = {
         ("documents", "model"),
         ("model", "rank"),
+        ("documents", "rank"),
+        ("score", "decision"),
         ("rank", "offset"),
         ("offset", "projectL"),
         ("offset", "subtract"),
@@ -139,7 +148,7 @@ def check_charts():
         ("layer-" + s, "layer-" + t) for s, t in expected
     }
     ids = {e.get("id") for e in blocks}
-    assert len(edges) == 16 and all(
+    assert len(edges) == 18 and all(
         e.get("source") in ids and e.get("target") in ids for e in edges
     )
     assert all(text in {cell.get("value") for cell in blocks} for text in vals.values())
@@ -161,7 +170,7 @@ def check_charts():
     a = t.pivot(index=["domain", "model"], columns="method", values="auc")
     assert len(a) == 8 and (a.tdp < a.r0).all()
     print(
-        "Matched moment example, panel histograms, 16 diagram edges, edit comparisons and transfer checks passed"
+        "Matched moment example, panel histograms, 18 diagram edges, edit comparisons and transfer checks passed"
     )
 
 

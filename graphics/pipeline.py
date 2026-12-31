@@ -1,4 +1,4 @@
-"""Print-accurate SVG renderer for Fig. 2. The data marks are checked against the paired RAID aggregates."""
+"""Print-accurate SVG renderer for Fig. 2. The data marks are checked against a verified RAID development example."""
 
 from io import BytesIO
 from pathlib import Path
@@ -80,10 +80,10 @@ from channel_data import values
 
 
 def measured_layout(tree):
-    from score_display import distribution
+    from channel_data import GLYPH, HEIGHT, decision, worked
     import numpy as np
 
-    vals, signals, ranks = values()
+    vals, signals, (mass, bins) = values()
     parts = tree.findall(".//{*}path")
     measures = {
         e.get("data-measure"): e.text for e in tree.findall(".//{*}text") if e.get("data-measure")
@@ -100,19 +100,34 @@ def measured_layout(tree):
 
     stems = {p.get("data-signal"): p for p in parts if p.get("data-signal")}
     assert stems.keys() == signals.keys()
+
+    def slots(attr):
+        group = [p for p in parts if p.get(attr)]
+        assert len(group) == len({p.get(attr) for p in group})
+        return {p.get(attr): p for p in group}
+
+    dots = slots("data-sign")
+    assert set(dots) == set(signals)
     for code, k in signals.items():
         (x, y), (x1, y1) = points(stems[code])
-        assert y1 == y and abs(x1 - x - 9.0 * k) < 0.00006
-    shares = {int(p.get("data-share")): p for p in parts if p.get("data-share")}
-    assert sorted(shares) == list(range(4))
-    for i, path in shares.items():
-        assert abs(np.ptp(points(path)[:, 0]) - 35.8 * float(ranks[i]["observed"])) < 0.00006
-    hist, threshold = distribution()
-    for role, pts in hist.items():
-        (curve,) = [p for p in parts if p.get("data-distribution") == role]
-        np.testing.assert_allclose(pts, points(curve), atol=0.00006, rtol=0)
-    (cutoff,) = [p for p in parts if p.get("data-threshold") == "S"]
-    np.testing.assert_allclose(points(cutoff)[:, 0], threshold, atol=0.00006, rtol=0)
+        assert y1 == y and abs(x1 - x - GLYPH * k) < 0.00006
+        np.testing.assert_allclose(points(dots[code]).mean(0), (x1, y1), atol=0.00006, rtol=0)
+        assert (dots[code].get("fill") == "#FFFFFF") == bool(k < 0)
+    bars = slots("data-prob")
+    hits = slots("data-hit")
+    assert set(hits) == {f"{i}-{b}" for i, b in enumerate(bins)} and len(bars) == mass.size
+    for i, j in np.ndindex(mass.shape):
+        name = f"{i}-{j}"
+        xy = points(bars[name])
+        assert abs(np.ptp(xy[:, 1]) - HEIGHT * np.sqrt(mass[i, j])) < 0.00006
+        if name in hits:
+            tx, ty = points(hits[name])[0]
+            assert xy[:, 0].min() < tx < xy[:, 0].max() and ty < xy[:, 1].min()
+    _, pos = decision(worked())
+    marks = slots("data-ruler")
+    assert marks.keys() == pos.keys()
+    for key, v in pos.items():
+        assert abs(points(marks[key])[:, 0].mean() - v) < 0.00006
 
 
 def render(source=SOURCE):

@@ -194,6 +194,17 @@ python graphics/traces.py --panel "$PANEL" --cache "$WORK/traces" \
 
 Each entry in `contributions.csv` uses the complete per-text denominator. The position and entropy partitions each recover the original coordinate means. `rank_parts.csv` includes observed token shares and average probability mass. Observations use minimum rank for ties. The model masses use the top 1, 5 and 20 probabilities. `edit_distributions.csv` contains counts by authorship and revision status. The full set of text-level inputs stays local.
 
+### Figure 2 from a development trace
+
+For the printed figure, `python graphics/figures.py contrasts` uses the [display inputs](graphics/data/recipe_window.json) and the existing `tdp` cutoff for `R2`. To regenerate the display inputs from your local Falcon replay of the public RAID development split in Section 3, use the same environment and tokenizer.
+
+~~~bash
+python graphics/score_display.py --nts "$ASSETS/nts" --falcon "$ASSETS/falcon" \
+  --cache "$WORK/traces" --output "$WORK/recipe_window.json"
+~~~
+
+Use a new output file. The script finds the five consecutive tokens in a 301-token recipe, checks the full input sequence against the stored token IDs and matches its position features to the original score. Predictions 167 through 170 use the full preceding prefix. The excerpt alone is insufficient for rescoring. Only four display rows and full-passage reductions are exported. This example uses the existing development F1 threshold. It contributes no new evaluation result.
+
 ## Record files
 
 | Files | Content |

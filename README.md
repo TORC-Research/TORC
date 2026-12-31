@@ -9,11 +9,11 @@ Mind the sign. The expected residual is nonnegative under every mixture of tempe
 
 No detector weights are trained. Labels were used to choose the constants and to set thresholds.
 
-This anonymous release holds the scorer, the comparison and evaluation code, the fixed protocols, aggregate results and CPU checks. It contains no passages, record identifiers, per-text scores, model weights or third-party code.
+This anonymous release holds the scorer, the comparison and evaluation code, the fixed protocols, aggregate results and CPU checks. For the worked example in Figure 2 it also includes a five-token fragment from a public RAID development recipe and the statistics needed to draw that example. The release excludes full passages, record identifiers, lists of document scores, model weights and third-party code.
 
 ## Rebuilding this version
 
-The comparison covers formally published methods and the paper's own diagnostic controls. The tables and plots read the retained aggregate rows at their stored precision. No text, individual score, model weight or private path is required to regenerate the displays. The original timings were measured on a shared device in a larger interleaved run. A fresh run times only the methods shown here, so scheduling and absolute latency may differ.
+The comparison covers formally published methods and the paper's own diagnostic controls. The tables and plots use the stored aggregates and the small [Figure 2 input](graphics/data/recipe_window.json). All displays can be rebuilt on a CPU without a model or access to the full corpora. The original timings were measured on a shared device in a larger interleaved run. A fresh run times only the methods shown here, so scheduling and absolute latency may differ.
 
 
 ### Reproduce the displays
@@ -29,6 +29,8 @@ python graphics/inspect_figures.py
 ~~~
 
 [Figure and table guide](graphics/README.md) · [Editable pipeline](graphics/art/fig2_contrasts.drawio) · [Vector preview](graphics/art/fig2_contrasts.svg)
+
+The worked example follows the four predictions after *Heat* in *Heat oil in large skillet*. The score pools all 300 prediction positions. [Recreate the display](graphics/README.md#reading-the-token-evidence) from the released statistics or recompute them from a licensed copy of the development set.
 
 [Token contributions](graphics/data/contributions.csv) show where the context slope and contraction accumulate on the 1,264 matched RAID pairs. The [rank breakdown](graphics/data/rank_parts.csv) connects token observations to the score. [Edit histograms](graphics/data/edit_distributions.csv) cover all four versions of 2,000 HART sources. All three files contain grouped counts or means.
 

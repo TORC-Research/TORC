@@ -15,7 +15,7 @@ Figures go to `build/figures/` and unscaled LaTeX tabular bodies to `build/table
 | Figure | Command key | Inputs and interpretation |
 | --- | --- | --- |
 | 1 | `plane` | `construction.py` solves for the cooling temperature at the mean logit of a 90% nucleus. The three mass bins split the 50 ranks where the difference in probabilities changes sign. |
-| 2 | `contrasts` | `rank_parts`, `cohort_coordinates`, `cohort_histograms` and `new_aggregate`. The [editable source](art/fig2_contrasts.drawio) has 13 connected blocks and 16 directed links. |
+| 2 | `contrasts` | `data/recipe_window.json` and `results/cuts.csv`. The [editable source](art/fig2_contrasts.drawio) has 14 connected modules and 18 directed links. |
 | 3 | `matched` | `panel_comparisons`, `new_aggregate`, `domain_intervals` and `subgroup_intervals`. Bars and order margins use the highest other score for the metric in the group. The paired intervals compare TORC with NTS. |
 | 4 | `effects` | `contributions`, `historical_intervals`, `new_intervals` and `subgroup_intervals`. Prefix and position profiles describe score differences. Paired removals measure AUROC changes. |
 | 5 | `edits` | `edit_distributions`, `origin_contrasts` and `pair_changes`. Each version has 2,000 texts. Each pairing supplies a quarter of the Level 2 AUROC. |
@@ -27,7 +27,13 @@ Figures go to `build/figures/` and unscaled LaTeX tabular bodies to `build/table
 
 ## Reading the token evidence
 
-Figure 2 follows the 1,264 generated texts from the matched RAID pairs. The first panel shows average token shares in four bins of minimum rank and their signed contributions. Each coordinate has its own linear stem scale. Projection, the norm and subtraction of the offset all take place separately on each passage before averaging. The final two histograms share a count scale and 39 score bins with internal boundaries from −0.24 to 0.50 in steps of 0.02. Both outer bins are open. The labels use the original counts at the full-precision development cutoff. The vector renderer checks the aggregates, stems and paths in [the SVG](art/fig2_contrasts.svg).
+Figure 2 follows a single machine-generated recipe from the RAID development split distributed with NTS. The five displayed Falcon tokens are *Heat oil in large skillet*. The first token provides context for the four displayed targets. Prediction indices are one-based. Each row uses all preceding tokens of the original 301-token input.
+
+Five bars encode square roots of probability mass at ranks 1, 2, 3–5, 6–20 and 21+. The triangles mark the observed bins. The probability column is the probability of the individual token. The three signed columns show the summands `r`, `fr` and `−wg` with independent scales. Open markers indicate negative signs. The four selected tokens have unique logits at their ranks.
+
+`score_display.py` sums all 300 predictions for the location, offset, slope and contraction. The offset enters positively along the first coordinate and is subtracted after the Euclidean norm. The gauge shows the location coordinate and the full score on a shared axis with the TORC development F1 cutoff. It makes no separate decision for a recalibrated location baseline. [Replay instructions](../REPRODUCE.md#figure-2-from-a-development-trace) describe how to reconstruct the display statistics. The [SVG renderer](pipeline.py) verifies the glyphs and labels before export.
+
+The separate `rank_parts`, `cohort_coordinates` and `cohort_histograms` files describe the matched cohort. Only the development example enters Figure 2.
 
 In Figure 4, each token retains the denominator for its whole text. Positions use the midpoint of each token interval and entropy ties use the midpoint of their within-text rank interval. Each decile adds the mean machine contribution minus the mean human contribution, including texts with zero mass in that bin. Both texts inherit their pair's generation setting. The two groups contain different texts. See `data/shared_generators.csv` and Table 14 for the within-generator comparisons.
 
