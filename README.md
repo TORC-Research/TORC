@@ -21,10 +21,16 @@ The comparison covers formally published methods and the paper's own diagnostic 
 Run these commands from the extracted root after the integrity checks, in a working copy. The scripts read `results/` and write `build/`. Use Times New Roman and the plotting dependencies in `graphics/`.
 
 ~~~bash
+python -m pip install -r graphics/requirements.txt
+python graphics/verify.py
 python graphics/tables.py
 python graphics/figures.py
 python graphics/inspect_figures.py
 ~~~
+
+[Figure and table guide](graphics/README.md) · [Editable pipeline](graphics/art/fig2_contrasts.drawio) · [Vector preview](graphics/art/fig2_contrasts.svg)
+
+The 12 configurations include two versions each of Fast-DetectGPT and NTS. TORC has the highest matched AUROC in all eight domains, four of eleven generator groups and nine of twelve operation groups. On synonym replacement TORC ranks twelfth. The [grouped scores](graphics/data/panel_comparisons.csv) report the underlying sample counts, within-source order and classification outcomes.
 
 ## Quick start on a CPU
 
@@ -40,7 +46,7 @@ python checks/claims.py
 python code/example.py
 ```
 
-The whole sequence takes under a minute after installation. `example.py` needs no model. It evaluates the quadratic exactly under several decoders and then scores texts sampled from a toy evaluator.
+`example.py` needs no model. It evaluates the quadratic exactly under several decoders and then scores texts sampled from a toy evaluator.
 
 ## Scoring a passage
 

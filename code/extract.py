@@ -10,7 +10,6 @@ import sys, json, argparse
 import numpy as np
 import pandas as pd
 import torch
-from transformers import AutoModelForCausalLM, AutoTokenizer
 from features import trace, COLS
 from benchmark import SPLITS, rows
 from detectors import encode, source_nts
@@ -133,6 +132,9 @@ def condense(stream, key, out, expected):
 
 
 def load(model):
+    # CPU checks import the split definitions without loading model dependencies.
+    from transformers import AutoModelForCausalLM, AutoTokenizer
+
     tk = AutoTokenizer.from_pretrained(
         model, local_files_only=True, trust_remote_code=False
     )

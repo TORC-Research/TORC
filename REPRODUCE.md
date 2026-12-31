@@ -173,6 +173,18 @@ python code/replay_check.py alternate "$WORK/small"
 
 Latency depends on the device, its load and the software. Scores can differ slightly on other hardware. If a check fails, report the counts, directions, thresholds and environment that differ, and keep the new output apart from the recorded one.
 
+## 7. Rebuild the figures and tables
+
+The [display guide](graphics/README.md) gives the CPU-only commands and the sources for every figure and table. All aggregate inputs are included. The optional reduction below uses the products of Sections 2, 3, 4 and 5 when replaying the licensed data.
+
+~~~bash
+python graphics/paired_inputs.py --panel "$PANEL" --cache "$WORK/traces" \
+  --extra "$WORK/paired_controls/all.csv" --matched "$WORK/matched" \
+  --comparisons "$WORK/comparisons" --output "$WORK/panel-aggregates"
+~~~
+
+Use a new output directory. This command reads the paired passage maps, validates token alignment, applies the original RAID development directions and cutoffs and writes four grouped CSV files. It uses neither a new decision threshold nor a new sample. The ranking within each cell uses unrounded values. Cross-method maxima depend on the cell. The intervals against NTS are for a fixed contrast, not for the data-dependent maximum.
+
 ## Record files
 
 | Files | Content |
