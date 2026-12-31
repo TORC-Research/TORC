@@ -36,12 +36,12 @@ COLOR = dict(
             "#506679",
             "#9c6099",
             "#c65a15",
-            "#8c8f9d",
+            "#626777",
             "#165491",
         ),
     )
 )
-MARK = dict(zip(CONFIG, ("^", "o", "s", "h", "v", "D", "^", "X", "P", "s", "d", "o")))
+MARK = dict(zip(CONFIG, ("^", "o", "s", "h", "v", "D", "^", "X", "P", "s", "v", "o")))
 DOMAIN = ["news", "books", "wiki", "abstracts", "reddit", "recipes", "poetry", "reviews"]
 DN = ["News", "Books", "Wiki", "Abstr.", "Reddit", "Recipes", "Poetry", "Reviews"]
 HART = ["arxiv", "writing", "news", "essay"]

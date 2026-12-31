@@ -185,6 +185,15 @@ python graphics/paired_inputs.py --panel "$PANEL" --cache "$WORK/traces" \
 
 Use a new output directory. This command reads the paired passage maps, validates token alignment, applies the original RAID development directions and cutoffs and writes four grouped CSV files. It uses neither a new decision threshold nor a new sample. The ranking within each cell uses unrounded values. Cross-method maxima depend on the cell. The intervals against NTS are for a fixed contrast, not for the data-dependent maximum.
 
+To rebuild the rank partitions, decile profiles and edit histograms from a licensed replay, use the original panel, the HART test split and the Falcon trace directory from Section 3. This optional command reads already computed features on the CPU. It checks the token order, offsets and per-passage scores before reducing them to three CSV files in a new directory.
+
+~~~bash
+python graphics/traces.py --panel "$PANEL" --cache "$WORK/traces" \
+  --nts "$ASSETS/nts" --output "$WORK/trace-aggregates"
+~~~
+
+Each entry in `contributions.csv` uses the complete per-text denominator. The position and entropy partitions each recover the original coordinate means. `rank_parts.csv` includes observed token shares and average probability mass. Observations use minimum rank for ties. The model masses use the top 1, 5 and 20 probabilities. `edit_distributions.csv` contains counts by authorship and revision status. The full set of text-level inputs stays local.
+
 ## Record files
 
 | Files | Content |

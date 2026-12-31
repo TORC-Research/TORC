@@ -18,7 +18,7 @@ The comparison covers formally published methods and the paper's own diagnostic 
 
 ### Reproduce the displays
 
-Run these commands from the extracted root after the integrity checks, in a working copy. The scripts read `results/` and write `build/`. Use Times New Roman and the plotting dependencies in `graphics/`.
+Run these commands from the extracted root after the integrity checks, in a working copy. The scripts read `results/` and `graphics/data/` and write `build/`. Use Times New Roman and the plotting dependencies in `graphics/`.
 
 ~~~bash
 python -m pip install -r graphics/requirements.txt
@@ -29,6 +29,8 @@ python graphics/inspect_figures.py
 ~~~
 
 [Figure and table guide](graphics/README.md) · [Editable pipeline](graphics/art/fig2_contrasts.drawio) · [Vector preview](graphics/art/fig2_contrasts.svg)
+
+[Token contributions](graphics/data/contributions.csv) show where the context slope and contraction accumulate on the 1,264 matched RAID pairs. The [rank breakdown](graphics/data/rank_parts.csv) connects token observations to the score. [Edit histograms](graphics/data/edit_distributions.csv) cover all four versions of 2,000 HART sources. All three files contain grouped counts or means.
 
 The 12 configurations include two versions each of Fast-DetectGPT and NTS. TORC has the highest matched AUROC in all eight domains, four of eleven generator groups and nine of twelve operation groups. On synonym replacement TORC ranks twelfth. The [grouped scores](graphics/data/panel_comparisons.csv) report the underlying sample counts, within-source order and classification outcomes.
 
@@ -93,7 +95,8 @@ What to know before using it:
 | `code/tests/` | Unit tests, including exhaustive checks of the theory |
 | `checks/` | Validation of the records, curated claims and file manifest, each with tests |
 | `protocols/` | Fixed configuration, sample design, pinned sources and printed reference values |
-| `results/` | Aggregate records behind every table and figure |
+| `results/` | Aggregate evaluation records |
+| `graphics/` | Figure and table generators, editable artwork and additional grouped measurements |
 
 `REPRODUCE.md` describes a full replay with the language models and explains the record keys. The keys predate the public names: `tdp` is TORC, `r0` is NTS as released, `eq7` is NTS with a joint variance, `remove_slope` and `remove_shape` are TORC without the slope and without contraction.
 

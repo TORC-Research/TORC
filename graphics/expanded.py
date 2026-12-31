@@ -65,6 +65,30 @@ def compare(name, t, header, marks=None, cites=False, precision=4):
         body.append(
             row(namecol, *best([num(x, precision) for x in v], v, t.max(axis=1).to_numpy()))
         )
+    if name == "generator":
+        # Keep all six shared penalty strata, plus the five unpenalized hosted models.
+        common = data("shared_generators").set_index(["model", "repeat"], verify_integrity=True)
+        assert set(common.index.get_level_values(0)) == set(list(GEN)[:6]) and list(
+            t.index
+        ) == list(GEN)
+        pooled = (
+            data("panel_comparisons")
+            .query("split=='matched' and category=='generator' and method=='tdp'")
+            .set_index("stratum")
+        )
+        assert pooled.loc[list(GEN)[6:], "pairs"].sum() == 370
+        body.append(r"\midrule")
+        for value, lab in (("no", r"$\Delta$ No"), ("yes", r"$\Delta$ Yes")):
+            line = []
+            for k in GEN:
+                if (k, value) in common.index:
+                    a = common.loc[(k, value)]
+                    line.append(gain(100 * (a.tdp - a.r0)))
+                elif value == "no":
+                    line.append(gain(100 * (t.at[k, "tdp"] - t.at[k, "r0"])))
+                else:
+                    line.append("---")
+            body.append(row(lab, *line))
     write(name, "l" + "r" * len(header), body)
 
 

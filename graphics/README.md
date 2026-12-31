@@ -14,18 +14,24 @@ Figures go to `build/figures/` and unscaled LaTeX tabular bodies to `build/table
 
 | Figure | Command key | Inputs and interpretation |
 | --- | --- | --- |
-| 1 | `plane` | `construction.py` solves for the temperature that matches the mean logit of a 90% nucleus on a 50-token law. |
-| 2 | `contrasts` | `art/fig2_contrasts.svg`, `cohort_coordinates`, `cohort_histograms` and `new_aggregate`. The [draw.io source](art/fig2_contrasts.drawio) has 10 connected blocks and 11 directed links. |
-| 3 | `matched` | `panel_comparisons` and `subgroup_intervals`. Margins use the best alternative in each matched group. Lines compare to NTS with pointwise intervals. |
-| 4 | `effects` | `historical_intervals`, `new_intervals`, `subgroup_intervals` and `shared_generators`. Each ablation removes one coordinate. |
-| 5 | `edits` | `version_stats`, `origin_contrasts` and `pair_changes`. Each draft pairing contributes one quarter of the Level 2 AUROC. |
-| 6 | `risk` | `risk` and `human_risk`. The dashed target comes from development. All points show realized rates. |
-| 7 | `response` | The analytical example and `conditional_tilts` for test prefixes. |
-| 8 | `operations` | `panel_comparisons`. Dots identify six configurations. Each band spans all twelve. The exact AUROC sets the vertical position. |
-| 9 | `evolution` | `transfer`, EvoBench, four methods with the original RAID thresholds. |
-| 10 | `languages` | `transfer` and `transfer_ci`. Level-specific English cutoffs are held fixed. |
+| 1 | `plane` | `construction.py` solves for the cooling temperature at the mean logit of a 90% nucleus. The three mass bins split the 50 ranks where the difference in probabilities changes sign. |
+| 2 | `contrasts` | `rank_parts`, `cohort_coordinates`, `cohort_histograms` and `new_aggregate`. The [editable source](art/fig2_contrasts.drawio) has 13 connected blocks and 16 directed links. |
+| 3 | `matched` | `panel_comparisons`, `new_aggregate`, `domain_intervals` and `subgroup_intervals`. Bars and order margins use the highest other score for the metric in the group. The paired intervals compare TORC with NTS. |
+| 4 | `effects` | `contributions`, `historical_intervals`, `new_intervals` and `subgroup_intervals`. Prefix and position profiles describe score differences. Paired removals measure AUROC changes. |
+| 5 | `edits` | `edit_distributions`, `origin_contrasts` and `pair_changes`. Each version has 2,000 texts. Each pairing supplies a quarter of the Level 2 AUROC. |
+| 6 | `risk` | `risk` and `human_risk`. The 5% target applies on development data. Rates show outcomes on test texts and human essays. |
+| 7 | `response` | The analytical example and `conditional_tilts`. Each tilt holds all prefixes fixed. Each open marker in the lower row shows the median of the conditional means. |
+| 8 | `operations` | `panel_comparisons`. Fixed horizontal offsets separate six methods. The band shows the range over twelve. The exact AUROC sets each height. |
+| 9 | `evolution` | `transfer`. EvoBench error counts at RAID cutoffs use 150 machine and 150 human texts per domain and generator. The upper bars count misses and the lower bars count false alarms. |
+| 10 | `languages` | `transfer` and `transfer_ci`. Five method rows per language use English thresholds. Small vertical offsets separate rates that nearly coincide. The intervals compare TORC with NTS. |
 
-The three coordinates, their one-sided projection and the final score are computed for each text. The means and step histograms in Figure 2 are summaries of these per-text quantities. Each histogram has 39 bins with internal boundaries −0.24 to 0.50 at steps of 0.02. Both outer bins are unbounded. The same count scale applies throughout. The PDF renderer checks the stored labels and all eight histogram paths against the records. The drawing uses editable vector primitives and live text.
+## Reading the token evidence
+
+Figure 2 follows the 1,264 generated texts from the matched RAID pairs. The first panel shows average token shares in four bins of minimum rank and their signed contributions. Each coordinate has its own linear stem scale. Projection, the norm and subtraction of the offset all take place separately on each passage before averaging. The final two histograms share a count scale and 39 score bins with internal boundaries from −0.24 to 0.50 in steps of 0.02. Both outer bins are open. The labels use the original counts at the full-precision development cutoff. The vector renderer checks the aggregates, stems and paths in [the SVG](art/fig2_contrasts.svg).
+
+In Figure 4, each token retains the denominator for its whole text. Positions use the midpoint of each token interval and entropy ties use the midpoint of their within-text rank interval. Each decile adds the mean machine contribution minus the mean human contribution, including texts with zero mass in that bin. Both texts inherit their pair's generation setting. The two groups contain different texts. See `data/shared_generators.csv` and Table 14 for the within-generator comparisons.
+
+Figure 5 uses unsmoothed bins covering the full observed range with one common set of edges per coordinate. Figure 7 displays the token residual before position weighting or normalization. Its sign is reversed when computing contraction.
 
 ## Table inputs
 

@@ -80,18 +80,39 @@ from channel_data import values
 
 
 def measured_layout(tree):
-    vals, curves, cut = values()
-    present = {
-        e.get("data-measure"): e for e in tree.findall(".//{*}text") if e.get("data-measure")
+    from score_display import distribution
+    import numpy as np
+
+    vals, signals, ranks = values()
+    parts = tree.findall(".//{*}path")
+    measures = {
+        e.get("data-measure"): e.text for e in tree.findall(".//{*}text") if e.get("data-measure")
     }
-    assert {k: e.text for k, e in present.items()} == vals
-    shared = {e.get("data-curve"): e for e in tree.findall(".//{*}path") if e.get("data-curve")}
-    assert set(shared) == set(curves)
-    for k, coords in curves.items():
-        line = "M" + " L".join(f"{x:.4f} {y:.4f}" for x, y in coords)
-        if line != shared[k].get("d"):
-            raise ValueError("The group counts differ from the drawing: " + k)
-        shared[k].set("d", line)
+    assert measures == vals, (measures, vals)
+
+    def points(e):
+        return np.array(
+            [
+                (float(x), float(y))
+                for x, y in re.findall(r"[ML](-?[0-9.]+) (-?[0-9.]+)", e.get("d"))
+            ]
+        )
+
+    stems = {p.get("data-signal"): p for p in parts if p.get("data-signal")}
+    assert stems.keys() == signals.keys()
+    for code, k in signals.items():
+        (x, y), (x1, y1) = points(stems[code])
+        assert y1 == y and abs(x1 - x - 9.0 * k) < 0.00006
+    shares = {int(p.get("data-share")): p for p in parts if p.get("data-share")}
+    assert sorted(shares) == list(range(4))
+    for i, path in shares.items():
+        assert abs(np.ptp(points(path)[:, 0]) - 35.8 * float(ranks[i]["observed"])) < 0.00006
+    hist, threshold = distribution()
+    for role, pts in hist.items():
+        (curve,) = [p for p in parts if p.get("data-distribution") == role]
+        np.testing.assert_allclose(pts, points(curve), atol=0.00006, rtol=0)
+    (cutoff,) = [p for p in parts if p.get("data-threshold") == "S"]
+    np.testing.assert_allclose(points(cutoff)[:, 0], threshold, atol=0.00006, rtol=0)
 
 
 def render(source=SOURCE):

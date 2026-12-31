@@ -7,7 +7,7 @@ import sys
 import fitz
 from style import OUT as FIGURES, LOW, HIGH, BLUE
 from matplotlib.colors import to_rgb
-from registry import DN
+from registry import DN, GEN
 
 WIDTH = {
     name: 218.27 if name == "fig1_plane" else 453.54
@@ -26,28 +26,24 @@ WIDTH = {
 }
 
 
-def domain_gap(page, label):
-    """Conservative gap between the bounding box of the best competitor diamond and the TORC circle in each domain, read from the PDF."""
-    row = next(w for w in page.get_text("words") if w[4] == label)
-    middle = (row[1] + row[3]) / 2
-    marks = {}
-    for d in page.get_drawings():
-        r = d["rect"]
-        if (
-            d.get("fill")
-            and 4 < r.width < 9
-            and abs(r.width - r.height) < 0.3
-            and abs((r.y0 + r.y1) / 2 - middle) < 8
-            and r.x1 < 136
-        ):
-            marks.setdefault(tuple(round(c, 2) for c in d["fill"]), []).append((r, d["width"] or 0))
-    square = next(v[0] for c, v in marks.items() if min(c) > 0.9)
-    circle = next(v[0] for c, v in marks.items() if c == tuple(round(u, 2) for u in to_rgb(BLUE)))
-    (s, a), (c, b) = square, circle
-    x, y, radius = (c.x0 + c.x1) / 2, (c.y0 + c.y1) / 2, c.width / 2 + b / 2
-    dx = max(s.x0 - a / 2 - x, 0, x - s.x1 - a / 2)
-    dy = max(s.y0 - a / 2 - y, 0, y - s.y1 - a / 2)
-    return (dx * dx + dy * dy) ** 0.5 - radius
+def comparison_clearance(page):
+    """Independent check of the exported AUROC panel. Each of the 11 generator groups
+    must show a matched circle and a separate, hollow parent triangle. Count all
+    eight domain circles and check projected edge spacing, including strokes.
+    """
+    blue = tuple(round(u, 2) for u in to_rgb(BLUE))
+    marks = []
+    for path in page.get_drawings():
+        r = path["rect"]
+        if r.y0 > 17 and r.y1 < 63 and 4 < r.width < 5 and abs(r.width - r.height) < 0.06:
+            assert path["fill"] and path["width"]
+            col = tuple(round(ch, 2) for ch in path["fill"])
+            # Conservative allowance for the corner join of a triangle.
+            pad = path["width"] * (0.5 if col == blue else 1.2)
+            marks.append((r.x0 - pad, r.x1 + pad, col))
+    marks.sort()
+    assert [m[-1] for m in marks] == [blue] * len(DN) + [blue, (1.0, 1.0, 1.0)] * len(GEN)
+    return min(n[0] - m[1] for m, n in zip(marks, marks[1:]))
 
 
 def main():
@@ -76,9 +72,9 @@ def main():
             f"{name}: {page.rect.width:.2f} x {page.rect.height:.2f} bp, {len(spans)} labels, Times New Roman regular at {min(sizes):g}..{max(sizes):g} bp, vector"
         )
     with fitz.open(FIGURES / "fig3_matched.pdf") as doc:
-        gaps = [domain_gap(doc[0], k) for k in DN]
-    assert min(gaps) >= 0.8, gaps
-    print(f"Domain comparisons: minimum outline clearance {min(gaps):.2f} bp")
+        gap = comparison_clearance(doc[0])
+    assert gap >= 0.8, gap
+    print(f"AUROC intervals: minimum horizontal marker clearance {gap:.2f} bp")
 
 
 if __name__ == "__main__":

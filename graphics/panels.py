@@ -69,8 +69,8 @@ def sym(m, s=4.1):
         marker=MARK[m],
         color=COLOR[m],
         ms=s,
-        mfc="white" if m in ("fast", "r0", "fastsame", "eq7") else COLOR[m],
-        mew=0.85 if m in ("fast", "r0", "fastsame", "eq7") else 0.35,
+        mfc="white" if m in ("fast", "r0", "fastsame") else COLOR[m],
+        mew=0.85 if m in ("fast", "r0", "fastsame") else 0.35,
     )
 
 

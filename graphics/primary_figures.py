@@ -1,6 +1,6 @@
 """Source-matched comparisons, removals, edit paths and operating points."""
 
-from style import np, canvas, TEXT, axes, letter, save, table, BLUE, SLOPE, CONTR, INK, MID, RULE
+from style import np, canvas, TEXT, axes, letter, save, table, BLUE, SLOPE, CONTR, INK, MID
 from registry import COLOR, MARK, DOMAIN, DN, TASKS, TASK, GEN, data, comparison, rank_gap
 from panels import ALERT, TRACE_DASH, frame, key, put, sym, signed, blend, cell, short
 from matplotlib.lines import Line2D
@@ -20,204 +20,353 @@ def band(fig, x, y, val, width, height, precision=1, scale=10):
 
 
 def matched():
+    """Both rows use the same x positions. Only the fixed NTS comparisons have intervals."""
     fig = canvas(TEXT, 205)
-    ds = comparison("matched", "domain", DOMAIN)
-    order = ds.tdp.sort_values(ascending=False).index
-    ds = ds.loc[order]
-    _, margin, _ = rank_gap(ds)
-    _, f1, _ = rank_gap(comparison("matched", "domain", list(order), "f1"))
-    labels = dict(zip(DOMAIN, DN))
-    pitch = 19
-    a = axes(fig, 43, 32, 92, 8 * pitch)
-    quiet(a)
-    a.set(xlim=(0.826, 0.944), ylim=(-0.5, 7.5))
-    a.set_xticks([0.84, 0.88, 0.92], [".84", ".88", ".92"])
-    a.set_yticks(np.arange(8), [labels[k] for k in order[::-1]])
-    for i, k in enumerate(order):
-        row = ds.loc[k]
-        x1, x2 = row.drop("tdp").max(), row.tdp
-        y = 7 - i
-        a.plot([x1, x2], [y, y], color="#a7b7c5", lw=1.6, zorder=1, solid_capstyle="butt")
-        a.scatter(x1, y, s=20, marker="D", fc="white", ec=INK, lw=0.93, zorder=2)
-        a.scatter(x2, y, s=30, fc=BLUE, ec=BLUE, lw=0.35, zorder=2)
-        for col, stat in enumerate((margin, f1)):
-            band(
-                fig,
-                153 + 31 * col,
-                32 + pitch * (y + 0.5),
-                stat[k],
-                29.8,
-                pitch - 1.1,
-                precision=2,
-                scale=5,
-            )
+    intervals = (
+        table("subgroup_intervals")
+        .query("reference=='r0' and category=='generator'")
+        .set_index(["view", "stratum"])
+    )
+    domains = table("domain_intervals").query("reference=='r0'").set_index("domain")
+    generators = list(intervals.loc["matched"].sort_values("delta_pp", ascending=False).index)
+    others = (
+        table("new_aggregate")
+        .query("split=='matched' and method=='tdp'")
+        .set_index(["category", "stratum"])
+    )
+    pale = "#92bcd8"
+    handles = [
+        Line2D([], [], color=BLUE, marker="o", mfc=BLUE, lw=1, ms=4.2),
+        Line2D([], [], color=MID, marker="v", mfc="white", lw=1, ms=4.3),
+    ]
+    key(fig, handles, ["Matched versus NTS", "Parents versus NTS"], 0, fig.W, 191, spacing=1.68)
     key(
         fig,
-        [sym("tdp", 5.6), Line2D([], [], ls="", marker="D", mfc="white", mec=INK, ms=4.6)],
-        ["TORC", "Best of 11"],
-        7,
-        134,
-        189,
-        length=1,
-        spacing=1.05,
+        [Patch(fc=BLUE), Patch(fc=pale, ec=BLUE, lw=0.54), Patch(fc=ALERT)],
+        ["AUROC", "F1", "Below strongest alternative"],
+        0,
+        fig.W,
+        128,
+        length=1.28,
+        spacing=1.45,
     )
-    put(fig, 153, 194.2, "ΔAUC")
-    put(fig, 184, 194.2, "ΔF1")
-    put(fig, 103, 7.5, "(a) Matched AUROC and margins (pp)")
-
-    p = comparison("matched", "generator", list(GEN))
-    rank, gap, _ = rank_gap(p)
-    raw = table("subgroup_intervals").query("category=='generator' and reference=='r0'")
-    q = raw.set_index(["view", "stratum"])
-    rows = q.loc["matched"].sort_values("delta_pp", ascending=False).index
-    assert set(rows) == set(p.index) and int(q.loc["matched"].n_sources.sum()) == 1264
-    b = axes(fig, 289, 32, 110, 152)
-    quiet(b)
-    b.set(ylim=(-0.5, 10.5), xlim=(-7.3, 13.7))
-    b.set_xticks([-5, 0, 5, 10], ["−5", "0", "5", "10"])
-    b.set_yticks(
-        range(11),
-        [GEN[k] + " (" + str(int(q.loc[("matched", k)].n_sources)) + ")" for k in rows[::-1]],
+    alias = {**dict(zip(DOMAIN, DN)), **GEN}
+    alias.update(
+        {
+            "mistral-chat": "Mis-C",
+            "llama-chat": "Llama-C",
+            "cohere-chat": "Coh-C",
+            "mpt-chat": "MPT-C",
+        }
     )
-    b.axvline(0, color=RULE, lw=0.68, zorder=0)
-    handles = []
-    for split, offset, mark, col in [
-        ("matched", 0.238, "o", BLUE),
-        ("parent", -0.238, "v", "#4f687b"),
-    ]:
-        face = col if split == "matched" else "white"
-        handles.append(
-            Line2D([], [], marker=mark, mfc=face, mec=col, ms=4.8, mew=0.95, color=col, lw=1.1)
-        )
-        for i, k in enumerate(rows):
-            r = q.loc[(split, k)]
-            y = 10 - i + offset
-            if split == "matched":
-                assert abs(r.delta_pp - 100 * (p.loc[k, "tdp"] - p.loc[k, "r0"])) < 1e-8
-            b.plot([r.lower_pp, r.upper_pp], [y, y], color=col, lw=1.12, solid_capstyle="butt")
-            b.scatter(
-                r.delta_pp, y, s=18, marker=mark, edgecolor=col, facecolor=face, lw=0.81, zorder=3
+    for idx, (left, w, group, order, caption) in enumerate(
+        [
+            (35, 169, "domain", DOMAIN, "(a) Domain"),
+            (217, 234, "generator", generators, "(b) Generator"),
+        ]
+    ):
+        x = np.arange(len(order))
+        auc = comparison("matched", group, order)
+        ranks, gap, _ = rank_gap(auc)
+        if not idx:
+            ordergap = rank_gap(comparison("matched", group, order, "order"))[1]
+        gap_f = rank_gap(comparison("matched", group, order, "f1"))[1]
+        ci = axes(fig, left, 143, w, 44)
+        frame(ci, box=True, edge="#8c9eac")
+        ci.set_xlim(-0.5, len(x) - 0.5)
+        ci.set_ylim(-8.6, 14.2)
+        ci.axhline(0, lw=0.6, c=MID)
+        ci.set_yticks([-5, 0, 5, 10])
+        ci.set_xticks([])
+        if idx:
+            ci.tick_params(axis="y", labelleft=False, left=False)
+        else:
+            ci.set_ylabel("Gain (pp)", labelpad=1.6)
+        for i, k in enumerate(order):
+            for j, v in enumerate(["matched", "parent"] if idx else ["matched"]):
+                rec = intervals.loc[(v, k)] if idx else domains.loc[k]
+                if not j:
+                    assert abs(rec.delta_pp - 100 * (auc.loc[k, "tdp"] - auc.loc[k, "r0"])) < 1.0e-8
+                px = i + (0.178 * (2 * j - 1) if idx else 0.0)
+                col = [BLUE, MID][j]
+                lo, hi = rec.lower_pp, rec.upper_pp
+                ci.plot([px, px], [lo, hi], lw=1.1, c=col, solid_capstyle="butt")
+                ci.plot([px, px], [lo, hi], ls="", marker="_", ms=3.15, mew=0.82, c=col)
+                ci.scatter(
+                    px,
+                    rec.delta_pp,
+                    marker="v" if j else "o",
+                    s=17.2,
+                    fc="white" if j else col,
+                    ec=col,
+                    lw=0.77,
+                    zorder=4,
+                )
+        b = axes(fig, left, 61, w, 63)
+        frame(b)
+        b.set(xlim=(-0.5, len(order) - 0.5), ylim=(-12.0, 10.4), yticks=[-10, -5, 0, 5, 10])
+        b.axhline(0, color=INK, lw=0.72, zorder=3)
+        b.spines["bottom"].set_visible(False)
+        b.set_xticks([])
+        if idx:
+            b.tick_params(axis="y", left=False, labelleft=False)
+            b.spines["left"].set_visible(False)
+        else:
+            b.set_ylabel("Gap (pp)", labelpad=1.55)
+        for j, (v, col) in enumerate([(gap, BLUE), (gap_f, pale)]):
+            for i, z in enumerate(v):
+                below = z < 0
+                b.bar(
+                    i + (j - 0.5) * 0.413,
+                    z,
+                    width=0.374,
+                    color=(ALERT if not j else "#edb4ac") if below else col,
+                    edgecolor=(ALERT if below else BLUE) if j else "none",
+                    lw=0.56,
+                )
+        if not idx:
+            r = order.index("reviews")
+            b.annotate(
+                "Fast " + signed(gap_f["reviews"], 2),
+                xy=(r + 0.20, gap_f["reviews"]),
+                xytext=(r - 1.15, -5.3),
+                color=ALERT,
+                ha="center",
+                va="center",
+                arrowprops=dict(arrowstyle="-", color=ALERT, lw=0.64, shrinkA=1.3),
             )
-    for i, k in enumerate(rows):
-        y = 32 + 152 * (10.5 - i) / 11
-        put(fig, 408.3, y, str(int(rank[k])), color=INK)
-        band(fig, 438, y, gap[k], 27.6, 12.9)
-    key(fig, handles, ["Matched", "Parents"], 253, 390, 189, length=1.42, spacing=1.25)
-    put(fig, 408.3, 194.2, "Rank")
-    put(fig, 437.2, 194.2, "ΔAUC")
-    put(fig, 330, 7.5, "(b) AUROC gain over NTS (pp) and matched ranks")
+        for i, k in enumerate(order):
+            xx = left + (i + 0.5) * w / len(x)
+            rk = int(ranks[k])
+            cell(
+                fig,
+                xx,
+                54.4,
+                w / len(x) - 0.85,
+                11.9,
+                blend(BLUE, 0.14) if rk == 1 else blend(ALERT, 0.072 + 0.027 * rk),
+            )
+            put(fig, xx, 54.7, str(rk))
+            n = int(others.loc[(group, k), "n_pairs"])
+            if idx:
+                put(fig, xx, 41.8, str(n), color=MID)
+            else:
+                put(fig, xx, 41.8, f"{ordergap[k]:.1f}", color=MID)
+            put(
+                fig,
+                xx + 2,
+                34.0,
+                alias[k],
+                va="center",
+                ha="right",
+                rotation=31,
+                rotation_mode="anchor",
+            )
+        put(fig, left + w / 2, 6.9, caption)
+    put(fig, 30.3, 54.7, "Rank", ha="right")
+    put(fig, 215, 41.8, "n", ha="right", color=MID)
+    put(fig, 30.3, 41.8, "ΔOrd", ha="right", color=MID)
     save(fig, "fig3_matched")
 
 
 def effects():
+    """Read the full-text decomposition and the matched score removals independently."""
     fig = canvas(TEXT, 149)
-    old = table("historical_intervals").query("statistic=='auc'").set_index(["task", "reference"])
+    t = data("contributions")
+    sets = [
+        ("yes", INK, "o", "-", "Penalty"),
+        ("no", "#536e8b", "s", TRACE_DASH, "No penalty"),
+        ("all", "#8d4d18", "^", (0, (1.3, 1.3)), "Pooled"),
+    ]
+    key(
+        fig,
+        [
+            Line2D(
+                [],
+                [],
+                c=color,
+                lw=1.24,
+                marker=m,
+                ls=ls,
+                ms=4.25,
+                mec=color,
+                mfc="white" if a == "no" else color,
+            )
+            for a, color, m, ls, _ in sets
+        ],
+        [r[-1] for r in sets],
+        12,
+        244,
+        135,
+        length=1.42,
+        spacing=1,
+    )
+    for u, (k, term) in enumerate([("entropy", "B"), ("position", "C")]):
+        a = axes(fig, 37.5 + 106.5 * u, 41, 98.5, 89.5)
+        frame(a, box=True, edge="#77899a")
+        p = t[t.order.eq(k)].pivot(index="bin", columns=["role", "penalty"], values=term)
+        g = 100 * (p.machine - p.human).cumsum()
+        assert len(g) == 10 and np.isfinite(g.to_numpy()).all()
+        x = np.arange(len(g) + 1)
+        a.axhline(0, color="#8c959f", lw=0.57)
+        a.fill_between(x, np.r_[0, g.yes], np.r_[0, g.no], color="#e8edf2", lw=0)
+        for j, (group, col, m, ls, _) in enumerate(sets):
+            v = np.r_[0, g[group]]
+            a.plot(
+                x,
+                v,
+                c=col,
+                lw=1.32 if j < 2 else 1.17,
+                ls=ls,
+                marker=m,
+                markevery=[10],
+                ms=4.38,
+                mec=col,
+                mew=0.89,
+                mfc="white" if group == "no" else col,
+                zorder=4,
+            )
+            if not j:
+                dx, dy = [(5.6, 11.67), (4.88, 7.5)][u]
+                a.annotate(
+                    signed(v[-1], 2),
+                    xy=(10, v[-1]),
+                    xytext=(dx, dy),
+                    color=col,
+                    va="center",
+                    ha="center",
+                    arrowprops=dict(arrowstyle="-", color=col, lw=0.65, shrinkA=1, shrinkB=3.4),
+                )
+            if j == 1:
+                dx, dy = [(4.45, 3.05), (4.18, -5.8)][u]
+                a.annotate(
+                    signed(v[-1], 2),
+                    xy=(10, v[-1]),
+                    xytext=(dx, dy),
+                    color=col,
+                    va="center",
+                    ha="center",
+                    arrowprops=dict(arrowstyle="-", color=col, lw=0.65, shrinkA=1, shrinkB=3.4),
+                )
+        a.set(
+            xticks=[0, 2, 4, 6, 8, 10],
+            xlim=(-0.08, 10.61),
+            ylim=(-8.35, 14.65),
+            yticks=[-5, 0, 5, 10],
+        )
+        a.set_xlabel(["Entropy decile", "Position decile"][u], labelpad=1.5)
+        if u == 0:
+            a.set_ylabel("G − H (×100)", labelpad=1.37)
+        else:
+            a.tick_params(axis="y", labelleft=False)
+        letter(fig, a, ["(a) Cumulative B", "(b) Cumulative C"][u], 1.65)
+    hist = table("historical_intervals").query("statistic=='auc'").set_index(["task", "reference"])
     new = table("new_intervals").query("metric=='auc'").set_index(["split", "reference"])
-    part = (
+    strata = (
         table("subgroup_intervals")
         .query("view=='matched' and category=='repeat'")
         .set_index(["stratum", "reference"])
     )
-    labels = [TASK[k] for k in TASKS + ["parent", "matched"]] + ["Penalty", "None"]
-    for j, (m, tone, marker) in enumerate(
-        [("remove_slope", SLOPE, "o"), ("remove_shape", CONTR, "s")]
+    b = axes(fig, 272, 41, 178, 89.5)
+    frame(b)
+    b.set(xlim=(-0.6, 7.6), ylim=(-1.85, 4.55), yticks=[-1, 0, 1, 2, 3, 4])
+    b.spines["bottom"].set_visible(False)
+    b.axhspan(-1.85, 4.55, xmin=6.1 / 8.2, color="#eff3f7", lw=0)
+    b.axhline(0, c=INK, lw=0.69, zorder=2)
+    b.set_ylabel("Gain (pp)", labelpad=1.4)
+    for j, (baseline, tone, title) in enumerate(
+        [("remove_slope", SLOPE, "Slope B"), ("remove_shape", CONTR, "Contraction C")]
     ):
-        ax = axes(fig, 42 + j * 108, 32, 94, 99)
-        quiet(ax)
-        ax.set(xlim=(-1.73, 4.57), ylim=(-0.5, 7.5))
-        ax.set_xticks([-1, 0, 1, 2, 3, 4], ["−1", "0", "1", "2", "3", "4"])
-        ax.set_yticks(range(8), labels[::-1] if j == 0 else [""] * 8)
-        ax.axvline(0, color=RULE, lw=0.65)
-        ax.axhline(1.5, color="#c4d0d9", lw=0.53)
         for i, k in enumerate(TASKS + ["parent", "matched", "yes", "no"]):
-            q = (old if k in TASKS else new if i < 6 else part).loc[(k, m)]
-            lo, hi = (q.low, q.high) if i < 6 else (q.lower_pp, q.upper_pp)
-            ax.plot([lo, hi], [7 - i] * 2, lw=1.48, color=tone, solid_capstyle="butt")
-            ax.scatter(
-                q.delta_pp,
-                7 - i,
-                s=23,
-                marker=marker,
-                fc=tone if i < 6 else "white",
-                ec=tone,
-                lw=1.02,
+            a = (hist if i < 4 else new if i < 6 else strata).loc[(k, baseline)]
+            lo, hi = (a.low, a.high) if i < 6 else (a.lower_pp, a.upper_pp)
+            x = i + (j - 0.5) * 0.376
+            b.bar(x, a.delta_pp, 0.335, facecolor=tone, edgecolor=tone, lw=0.25, zorder=1)
+            b.errorbar(
+                x,
+                a.delta_pp,
+                yerr=[[a.delta_pp - lo], [hi - a.delta_pp]],
+                ecolor=INK,
+                fmt="none",
+                capsize=2.0,
+                elinewidth=0.83,
+                capthick=0.74,
                 zorder=3,
             )
-        letter(fig, ax, ["(a) Slope (pp)", "(b) Contraction (pp)"][j], 1.5)
-    handles = [
-        Line2D([], [], ls="-", marker="o", ms=4.9, color=INK, mfc=f, lw=1.2) for f in [INK, "white"]
-    ]
-    key(fig, handles, ["Full sample", "Matched subset"], 27, 239, 135, spacing=1.4)
-    h = data("shared_generators")
-    p = h.assign(diff=100 * (h.tdp - h.r0)).pivot(index="model", columns="repeat", values="diff")
-    p = p.loc[(p.yes - p.no).sort_values(ascending=False).index]
-    b = axes(fig, 310, 32, 138, 99)
-    quiet(b)
-    b.set(ylim=(-0.6, 5.6), xlim=(-3.6, 17.5))
-    b.axvline(0, color=RULE, lw=0.67)
-    b.set_yticks(range(6), [GEN[k] for k in p.index[::-1]])
-    b.set_xticks([0, 5, 10, 15], ["0", "5", "10", "15"])
-    for i, (k, r) in enumerate(p.iterrows()):
-        b.plot([r.no, r.yes], [5 - i] * 2, lw=1.47, color="#92a6bb")
-        b.scatter(r.no, 5 - i, marker="s", s=23, fc="white", ec=INK, lw=1, zorder=3)
-        b.scatter(r.yes, 5 - i, marker="o", s=29, fc=BLUE, ec=BLUE, lw=0.4, zorder=3)
+    b.set_xticks(range(8))
+    b.set_xticklabels(
+        ["RAID", "L3", "L2", "L1", "Parent", "Match", "Yes", "No"],
+        rotation=30,
+        rotation_mode="anchor",
+        ha="right",
+        va="center",
+    )
+    b.tick_params(axis="x", length=0, pad=4.5)
     key(
         fig,
-        [Line2D([], [], ls="", marker="s", color=INK, mfc="white", ms=4.9), sym("tdp", 5.3)],
-        ["No penalty", "Penalty"],
-        283,
-        447,
+        [Patch(fc=SLOPE), Patch(fc=CONTR)],
+        ["Slope B", "Contraction C"],
+        263,
+        452,
         135,
-        length=1.05,
+        length=1.2,
+        spacing=1.25,
     )
-    put(fig, 355, 7.4, "(c) TORC minus NTS (pp)")
+    letter(fig, b, "(c) Full minus removed", 1.65)
     save(fig, "fig4_effects")
 
 
 def edits():
+    """Original/edited per-text distributions, crossed pair scores and AUROC decomposition."""
     fig = canvas(TEXT, 148)
-    v = table("version_stats").query("domain=='ALL'").set_index(["version", "statistic"])["mean"]
-    a = axes(fig, 35, 31, 99, 97)
-    frame(a)
-    at = {k: (v[k, "intercept"], v[k, "contraction"]) for k in ("H", "H-edit", "G", "G-edit")}
-    handles = []
-    for group, col, mark in [("H", "#ae5610", "D"), ("G", "#653c9d", "o")]:
-        x = at[group]
-        x1 = at[group + "-edit"]
-        a.annotate(
-            "",
-            x1,
-            x,
-            arrowprops=dict(
-                arrowstyle="-|>", lw=1.32, color=col, shrinkA=4.3, shrinkB=4.6, mutation_scale=8.6
-            ),
-        )
-        a.scatter(*x, s=28, marker=mark, facecolor="white", edgecolor=col, lw=1.14, zorder=3)
-        a.scatter(*x1, s=28, marker=mark, facecolor=col, edgecolor=col, lw=0.7, zorder=3)
-        handles.append(Line2D([], [], color=col, marker=mark, ms=4.7, ls=""))
-    for k, label, dx, dy in [
-        ("H", "H", 0, -9.6),
-        ("G", "G", 0, 9.5),
-        ("H-edit", "H′", 8.9, -5.3),
-        ("G-edit", "G′", 10, 2),
-    ]:
-        a.annotate(
-            label, at[k], xytext=(dx, dy), textcoords="offset points", ha="center", va="center"
-        )
-    a.set(xlim=(-0.024, 0.176), ylim=(-0.003, 0.063))
-    a.set_xticks([0, 0.05, 0.10, 0.15], ["0", ".05", ".10", ".15"])
-    a.set_yticks([0, 0.02, 0.04, 0.06], ["0", ".02", ".04", ".06"])
-    a.set_ylabel("Contraction C", labelpad=0.36)
-    key(fig, handles, ["Human", "Machine"], 5, 141, 134, length=0.84, spacing=0.97)
-    put(fig, 79, 7.3, "(a) Location L")
-
-    order = [("H", "G"), ("H-edit", "G"), ("H", "G-edit"), ("H-edit", "G-edit")]
-    tags = ["H,G", "H′,G", "H,G′", "H′,G′"]
-    o = (
-        table("origin_contrasts")
-        .query("domain=='ALL'")
-        .set_index(["negative", "positive", "method"])
+    old, rev = "#6d54ac", "#b27612"
+    hues = ["#cabde5", "#f7dca3"]
+    t = data("edit_distributions")
+    key(
+        fig,
+        [Patch(fc=hues[0], ec=old, lw=0.84), Patch(fc=hues[1], ec=rev, lw=0.84)],
+        ["Original", "Edited"],
+        14,
+        204,
+        134.6,
+        length=1.57,
+        spacing=1.4,
     )
+    for j, (k, title, at, xt, xtlabel) in enumerate(
+        [
+            ("L", "(a) Location", 31.4, [-0.4, 0, 0.4], ["−.4", "0", ".4"]),
+            ("C", "(b) Contraction", 119.4, [-0.4, -0.2, 0, 0.2], ["−.4", "−.2", "0", ".2"]),
+        ]
+    ):
+        for i, role in enumerate(["H", "G"]):
+            a = axes(fig, at, 83.3 - i * 51.1, 81.1, 46.6)
+            frame(a, box=True, edge="#778999")
+            for v, suffix in enumerate(["", "-edit"]):
+                s = t[t.version.eq(role + suffix) & t.coordinate.eq(k)].sort_values("bin")
+                assert len(s) == s.bin.max() + 1 and s["count"].sum() == 2000
+                edges = np.r_[s.left, s.right.iloc[-1]]
+                pct = s["count"].to_numpy() / 20
+                assert max(pct) < 16
+                a.stairs(pct, edges, fill=True, facecolor=hues[v], alpha=0.72, linewidth=0)
+                a.stairs(
+                    pct,
+                    edges,
+                    edgecolor=[old, rev][v],
+                    lw=0.94,
+                    linestyle=["-", (0, (2.6, 1.05))][v],
+                )
+            a.axvline(0, color=INK, ls=(0, (1.4, 1.4)), lw=0.62)
+            a.set(xlim=(edges[0], edges[-1]), ylim=(0, 17.85), yticks=[0, 8, 16])
+            a.set_xticks(xt, xtlabel)
+            if i == 0:
+                a.tick_params(axis="x", bottom=False, labelbottom=False)
+            if j:
+                a.tick_params(axis="y", left=False, labelleft=False)
+            else:
+                a.set_ylabel("H (%)" if not i else "G (%)", labelpad=0.84)
+        letter(fig, a, title, 1.46)
+    labels = ["H,G", "H′,G", "H,G′", "H′,G′"]
+    order = [("H", "G"), ("H-edit", "G"), ("H", "G-edit"), ("H-edit", "G-edit")]
     methods = [
         "r0",
         "eq7",
@@ -228,138 +377,147 @@ def edits():
         "remove_shape",
         "tdp",
     ]
-    labels = ["NTS", "Joint", "Loc.", "Free", "Flat", "No B", "No C", "TORC"]
-    for j, t in enumerate(tags):
-        put(fig, 188 + 27 * j, 139.0, t)
-    for i, (m, t) in enumerate(zip(methods, labels)):
-        y = 121 - i * 14.28
-        put(fig, 171, y, t, ha="right", color=COLOR[m] if m in ("tdp", "r0") else INK)
+    text = ["NTS", "Joint", "Loc.", "Free", "Flat", "No B", "No C", "TORC"]
+    o = (
+        table("origin_contrasts")
+        .query("domain=='ALL'")
+        .set_index(["negative", "positive", "method"])
+    )
+    x0 = 249.8
+    step = 25.8
+    for x, lab in enumerate(labels):
+        put(fig, x0 + x * step, 140.3, lab)
+    for i, (m, name) in enumerate(zip(methods, text)):
+        yy = 128 - i * 14.8
+        put(fig, 234.2, yy, name, ha="right")
         for j, (n, p) in enumerate(order):
-            u = o.loc[(n, p, m), "auc"]
-            w = np.clip((u - 0.5) / 0.5, 0, 1)
-            fc = blend(BLUE, 0.04 + 0.9 * w**2)
-            x = 188 + j * 27
-            cell(fig, x, y, 26, 13.35, fc)
-            put(fig, x, y, short(u), color="white" if w > 0.76 else INK)
-    put(fig, 218, 7.3, "(b) AUROC by version")
-    pair = table("pair_changes").query("reference=='r0'").set_index(["negative", "positive"])
-    b = axes(fig, 321, 31, 101, 97)
+            v = o.loc[(n, p, m), "auc"]
+            x = x0 + step * j
+            cell(
+                fig,
+                x,
+                yy,
+                step - 0.8,
+                14,
+                blend("#35809a", 0.04 + 0.57 * max(0, (v - 0.50) / 0.5) ** 1.45),
+            )
+            put(fig, x, yy, short(v))
+    put(fig, 281, 7.14, "(c) AUROC by version")
+    q = table("pair_changes").query("reference=='r0'").set_index(["negative", "positive"])
+    b = axes(fig, 353, 32.2, 96.5, 97.7)
     quiet(b)
-    b.set(xlim=(-4.9, 17.25), ylim=(-0.52, 3.52))
-    b.set_yticks([3, 2, 1, 0], tags)
-    b.set_xticks([0, 5, 10, 15])
+    b.set(xlim=(-5, 18.1), ylim=(-0.55, 3.55))
     b.axvline(0, color=INK, lw=0.68, zorder=3)
-    for i, row in enumerate(order):
-        q = pair.loc[row]
-        for z, col in [(q.recovered, BLUE), (-q.lost, ALERT)]:
-            b.barh(3 - i, 100 * z / q.comparisons, color=col, height=0.41)
-        put(fig, 438, 31 + 97 * (3.52 - i) / 4.04, signed(q.contribution_pp, 2), color=BLUE)
+    b.set_xticks([-5, 0, 5, 10, 15])
+    b.set_yticks([])
     key(
         fig,
         [Patch(fc=ALERT), Patch(fc=BLUE)],
-        ["Lost", "Recovered"],
-        298,
-        418,
-        134,
-        spacing=0.7,
-        length=1.04,
+        ["Lost", "Won"],
+        352,
+        451,
+        134.6,
+        length=0.85,
+        spacing=0.8,
     )
-    put(fig, 438, 139.0, "ΔL2")
-    put(fig, 371, 7.3, "(c) Pair reversals (%)")
+    for i, pair in enumerate(order):
+        r = q.loc[pair]
+        y = 3.29 - i
+        for v, col in [(r.recovered, BLUE), (-r.lost, ALERT)]:
+            b.barh(y, 100 * v / r.comparisons, height=0.31, color=col)
+        b.text(1.0, y - 0.437, labels[i], ha="left", va="center")
+        b.text(17.9, y - 0.437, signed(r.contribution_pp, 2), color=BLUE, ha="right", va="center")
+    put(fig, 401, 7.14, "(d) Reversals (%)")
     save(fig, "fig5_edits")
 
 
 def risk():
+    """Transfer a development policy without imposing a test-set FPR."""
     fig = canvas(TEXT, 151)
+    methods = ["tdp", "r0", "binoculars", "fast"]
     d = table("risk").query("split=='test' and policy=='DEV05'").set_index(["task", "method"])
-    names = ["tdp", "r0", "fast", "binoculars"]
-    key(
-        fig,
-        [sym(m, 4.79) for m in names],
-        ["TORC", "NTS", "Fast", "Binoculars"],
-        1,
-        238,
-        137,
-        spacing=0.8,
-        length=0.79,
-    )
-    for j, col in enumerate(["fpr", "recall"]):
-        a = axes(fig, [34, 140][j], 32, 93, 100)
-        quiet(a)
-        a.set_ylim(-0.5, 3.5)
-        if col == "fpr":
-            a.set_xlim(3.95, 6.18)
-            a.set_xticks([4.25, 5, 5.75], ["4.25", "5", "5.75"])
-            a.axvline(5, color="#545c61", lw=0.78, ls=TRACE_DASH)
-        else:
-            a.set_xlim(39, 65)
-            a.set_xticks([40, 50, 60])
-        a.set_yticks([3, 2, 1, 0], [TASK[k] for k in TASKS] if j == 0 else [""] * 4)
-        for i, t in enumerate(TASKS):
-            if i % 2 == 0:
-                a.axhspan(2.5 - i, 3.5 - i, color="#f0f4f7", lw=0, zorder=-1)
-            for k, m in enumerate(names):
-                y = 3 - i + 0.366 - 0.244 * k
-                value = 100 * d.loc[(t, m), col]
-                a.plot([5 if j == 0 else 39, value], [y, y], c=COLOR[m], alpha=0.65, lw=0.77)
-                a.scatter(
-                    value,
-                    y,
-                    marker=MARK[m],
-                    s=10.4 if m == "fast" else 13.5,
-                    fc="white" if m in ["r0", "fast"] else COLOR[m],
-                    ec=COLOR[m],
-                    lw=0.8 if m in ["r0", "fast"] else 0.4,
-                    zorder=3,
-                )
-        letter(fig, a, ["(a) Test FPR (%)", "(b) Recall (%)"][j], 1.42)
     h = (
         table("human_risk")
-        .query("cohort!='TOEFL-distinct'")
-        .set_index(["cohort", "policy", "task", "method"])
+        .query("task=='H1' and cohort!='TOEFL-distinct'")
+        .set_index(["cohort", "policy", "method"])
     )
-    a = axes(fig, 299, 32, 115, 100)
-    quiet(a)
-    a.set(xlim=(-5, 101), ylim=(-0.5, 5.5))
-    a.set_xticks([0, 25, 50, 75, 100])
-    rows = [
-        (cohort, rule, t)
-        for cohort in ["TOEFL", "Hewlett"]
-        for rule, t in [("DEV05", "R2"), ("DEV05", "H1"), ("F1", "H1")]
-    ]
-    a.set_yticks(range(5, -1, -1), ["RAID 5%", "L1 5%", "L1 F1"] * 2)
-    a.axhline(2.5, color="#b6c4cf", lw=0.65)
-    for i, row in enumerate(rows):
-        if row[1] == "DEV05":
-            a.plot([5, 5], [5 - i - 0.5, 5 - i + 0.5], color=MID, lw=0.65, ls=TRACE_DASH)
-        for k, m in enumerate(["tdp", "r0"]):
-            q = h.loc[row + (m,)]
-            y = 5 - i + 0.228 - 0.456 * k
-            a.plot([q.low * 100, q.high * 100], [y, y], c=COLOR[m], lw=1.25)
-            a.scatter(
-                q.fpr * 100,
-                y,
-                marker=MARK[m],
-                s=19,
-                fc="white" if k else BLUE,
-                ec=COLOR[m],
-                lw=0.9,
-                zorder=4,
-            )
-        q = h.loc[row + ("tdp",)]
-        put(fig, 437.5, 32 + (5.5 - i) * 100 / 6, f"{int(q.fp)}/{int(q.n)}", color=BLUE)
-    for yy, name in [(107, "TOEFL"), (57, "US school")]:
-        put(fig, 248, yy, name, rotation=90)
+    gold = "#825238"
     key(
         fig,
-        [sym("tdp", 5), sym("r0", 4.5)],
-        ["TORC", "NTS"],
-        297,
-        412,
+        [sym(m, 4.6 if m != "fast" else 3.8) for m in methods]
+        + [Line2D([], [], ls=TRACE_DASH, lw=0.78, color=gold)],
+        ["TORC", "NTS", "Binoculars", "Fast-DetectGPT", "5% dev target"],
+        0,
+        fig.W,
         137,
-        spacing=1.02,
-        length=1.1,
+        spacing=1.48,
+        length=1.18,
     )
-    put(fig, 437.5, 142, "TORC", color=BLUE)
-    put(fig, 352, 7.3, "(c) Human essays flagged (%)")
+    ht, y0 = 101, 31.5
+
+    def base(left, w, span, ticks):
+        a = axes(fig, left, y0, w, ht)
+        frame(a, edge="#617080")
+        a.spines["left"].set_visible(False)
+        a.set(xlim=span, xticks=ticks, ylim=(3.5, -0.5), yticks=range(4))
+        a.set_yticklabels([""] * 4)
+        a.tick_params(axis="y", length=0, pad=3.3)
+        for j in [0, 2]:
+            a.axhspan(j - 0.5, j + 0.5, fc="#ecf2f7", lw=0, zorder=-3)
+        return a
+
+    a = base(32.5, 87.5, (3.6, 6.42), [4, 5, 6])
+    b = base(132, 95, (35, 69), [40, 50, 60])
+    a.set_yticklabels([TASK[k] for k in TASKS])
+    a.axvline(5, ls=TRACE_DASH, color=gold, lw=0.77)
+
+    def spot(p, m, x, y):
+        assert p.get_xlim()[0] < x < p.get_xlim()[1]
+        p.scatter(
+            x,
+            y,
+            s=17.4 if m != "fast" else 11.2,
+            fc="white" if m in ("fast", "r0") else COLOR[m],
+            ec=COLOR[m],
+            lw=0.83 if m in ("fast", "r0") else 0.51,
+            marker=MARK[m],
+            zorder=4,
+        )
+
+    for j, task in enumerate(TASKS):
+        for i, m in enumerate(methods):
+            r = d.loc[(task, m)]
+            yy = j + (i - 1.5) * 0.252
+            a.plot([5, r.fpr * 100], [yy, yy], lw=1.12, c=COLOR[m])
+            spot(a, m, r.fpr * 100, yy)
+            spot(b, m, r.recall * 100, yy)
+    c = base(289.6, 122.9, (-3, 100), [0, 25, 50, 75, 100])
+    for j, (cohort, policy) in enumerate(
+        [("TOEFL", "F1"), ("TOEFL", "DEV05"), ("Hewlett", "F1"), ("Hewlett", "DEV05")]
+    ):
+        ym = y0 + ht - (j + 0.5) * ht / 4
+        put(fig, 283.7, ym + 5.54, "TOEFL" if cohort == "TOEFL" else "US school", ha="right")
+        put(fig, 283.7, ym - 5.65, "Max F1" if policy == "F1" else "5% cap", ha="right", color=MID)
+        if policy == "DEV05":
+            c.plot([5, 5], [j - 0.5, j + 0.5], color=gold, ls=TRACE_DASH, lw=0.82)
+        for i, m in enumerate(methods[:2]):
+            v = h.loc[(cohort, policy, m)]
+            yy = j + (i - 0.5) * 0.445
+            c.errorbar(
+                100 * v.fpr,
+                yy,
+                xerr=[[100 * (v.fpr - v.low)], [100 * (v.high - v.fpr)]],
+                capsize=1.68,
+                capthick=0.8,
+                lw=1.08,
+                color=COLOR[m],
+                fmt="none",
+            )
+            spot(c, m, 100 * v.fpr, yy)
+            put(
+                fig, 433, ym + (0.5 - i) * ht * 0.445 / 4, f"{int(v.fp)}/{int(v.n)}", color=COLOR[m]
+            )
+    letter(fig, a, "(a) Test FPR (%)", 1.33)
+    letter(fig, b, "(b) Recall (%)", 1.33)
+    put(fig, 351, 7.2, "(c) Human essays flagged at L1 (%)")
     save(fig, "fig6_risk")
