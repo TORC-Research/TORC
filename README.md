@@ -1,4 +1,4 @@
-# TORC: Temperature-Orthogonal Contrasts for Detecting Machine-Generated Text
+# TORC: Temperature-Orthogonal Contrasts for Detecting LLM-Generated Text
 
 TORC scores one text for evidence of machine generation, using the next-token logits of one frozen causal language model. The score combines a location coordinate, which measures temperature sensitivity, with two contrasts that give the method its name. To first order, neither contrast responds to a shared change of temperature. The score as a whole does, because it contains the location.
 
